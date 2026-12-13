@@ -1,0 +1,636 @@
+#!/usr/bin/env python3
+"""Daily tracker for Product / Technical Product / Program Manager openings in the US.
+
+Fetches listings straight from each company's careers site, compares them with
+data/seen.json to flag jobs first seen today as NEW, writes docs/index.html
+(a tabbed page) and emails a digest of the new openings.
+
+Usage:
+    python3 tracker.py              # fetch, update state, write page, send email
+    python3 tracker.py --no-email   # same, without sending email
+
+Email settings come from environment variables:
+    GMAIL_USER, GMAIL_APP_PASSWORD, EMAIL_TO (comma-separated), PAGE_URL (optional)
+Only the Python standard library is used.
+"""
+import datetime as dt
+import html
+import json
+import os
+import re
+import smtplib
+import ssl
+import sys
+import time
+import traceback
+import urllib.error
+import urllib.parse
+import urllib.request
+from email.mime.multipart import MIMEMultipart
+from email.mime.text import MIMEText
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+SEEN_FILE = ROOT / "data" / "seen.json"
+JOBS_FILE = ROOT / "data" / "jobs.json"
+PAGE_FILE = ROOT / "docs" / "index.html"
+UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
+PRUNE_DAYS = 30  # forget a job after it has been gone this long
+
+# --------------------------------------------------------------------------- filters
+
+TITLE_INCLUDE = re.compile(
+    r"product\s+manag|product\s+lead|program\s+manag|\btpm\b|\bapm\b|head\s+of\s+product|"
+    r"director\W[^|]{0,25}\bproduct\b|\bvp\W[^|]{0,15}\bproduct\b|\bmgr\b[^|]{0,15}\bproduct\b|"
+    r"group\s+product",
+    re.I)
+TITLE_EXCLUDE = re.compile(
+    r"\bintern(s|ship|ships)?\b|\bco-?op\b|\bstudent\b|product\s+marketing", re.I)
+
+US_STATE_ABBR = set(
+    "AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV "
+    "NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC".split())
+US_STATE_NAMES = [
+    "alabama", "alaska", "arizona", "arkansas", "california", "colorado", "connecticut",
+    "delaware", "florida", "hawaii", "idaho", "illinois", "indiana", "iowa", "kansas",
+    "kentucky", "louisiana", "maine", "maryland", "massachusetts", "michigan", "minnesota",
+    "mississippi", "missouri", "montana", "nebraska", "nevada", "new hampshire", "new jersey",
+    "new mexico", "north carolina", "north dakota", "ohio", "oklahoma", "oregon",
+    "pennsylvania", "rhode island", "south carolina", "south dakota", "tennessee", "texas",
+    "utah", "vermont", "virginia", "washington", "west virginia", "wisconsin", "wyoming",
+    "district of columbia"]
+US_CITIES = re.compile(
+    r"san francisco|new york|\bnyc\b|seattle|los angeles|mountain view|sunnyvale|cupertino|"
+    r"palo alto|menlo park|redmond|bellevue|kirkland|austin|boston|chicago|atlanta|denver|"
+    r"burbank|glendale|santa monica|san jose|san diego|reston|pittsburgh|fremont|orlando|"
+    r"anaheim|bay area|cambridge, ma", re.I)
+NON_US = re.compile(
+    r"canada|india|united kingdom|\buk\b|ireland|germany|france|japan|china|singapore|"
+    r"australia|korea|brazil|mexico|israel|netherlands|switzerland|spain|italy|poland|"
+    r"sweden|london|dublin|toronto|vancouver|montreal|bengaluru|bangalore|hyderabad|tokyo|"
+    r"seoul|sydney|paris|munich|zurich|zürich|tel aviv|amsterdam|berlin|warsaw|madrid|"
+    r"são paulo|sao paulo|taipei|hong kong|beijing|shanghai|delhi|emea|apac", re.I)
+
+
+def segment_is_us(seg):
+    s = seg.strip()
+    if not s:
+        return False
+    low = s.lower()
+    if re.search(r"united states|\busa\b|\bu\.s\.|\bus\b", low):
+        return True
+    if US_CITIES.search(s):
+        return True
+    if NON_US.search(s):
+        return False
+    if any(re.search(r"\b%s\b" % n, low) for n in US_STATE_NAMES):
+        return True
+    return any(a in US_STATE_ABBR for a in re.findall(r"(?:^|[,\s])([A-Z]{2})\b", s))
+
+
+def is_us(location):
+    return any(segment_is_us(p) for p in re.split(r"[|;/•]| or ", location or ""))
+
+
+def title_matches(title):
+    return bool(TITLE_INCLUDE.search(title)) and not TITLE_EXCLUDE.search(title)
+
+
+def role_type(title):
+    low = title.lower()
+    if "program manag" in low or re.search(r"\btpm\b", low):
+        return "Technical Program" if "technical" in low else "Program"
+    if "technical" in low:
+        return "Technical PM"
+    return "Product"
+
+# --------------------------------------------------------------------------- http
+
+
+def http(url, data=None, headers=None, tries=4, backoff=6):
+    hdrs = {"User-Agent": UA, "Accept": "*/*", "Accept-Language": "en-US,en;q=0.9"}
+    hdrs.update(headers or {})
+    if isinstance(data, (dict, list)):
+        data = json.dumps(data).encode()
+        hdrs["Content-Type"] = "application/json"
+    last = None
+    for attempt in range(tries):
+        try:
+            req = urllib.request.Request(url, data=data, headers=hdrs)
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                return resp.read().decode("utf-8", "replace")
+        except urllib.error.HTTPError as e:
+            last = e
+            if e.code not in (429, 500, 502, 503, 504):
+                raise
+        except OSError as e:  # URLError, timeouts, connection resets
+            last = e
+        time.sleep(backoff * (attempt + 1))
+    raise last
+
+
+def job(jid, title, location, url, posted="", team=""):
+    return {"id": str(jid), "title": " ".join(title.split()), "location": location or "",
+            "url": url, "posted": posted or "", "team": team or ""}
+
+
+def ts_to_date(ts):
+    try:
+        return dt.datetime.utcfromtimestamp(int(ts)).strftime("%Y-%m-%d")
+    except (TypeError, ValueError, OSError):
+        return ""
+
+
+def slugify(text):
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+# --------------------------------------------------------------------------- fetchers
+
+
+def fetch_anthropic():
+    d = json.loads(http("https://boards-api.greenhouse.io/v1/boards/anthropic/jobs"))
+    return [job(j["id"], j["title"], (j.get("location") or {}).get("name", ""),
+                j["absolute_url"], (j.get("first_published") or j.get("updated_at") or "")[:10])
+            for j in d["jobs"]]
+
+
+def fetch_openai():
+    d = json.loads(http("https://api.ashbyhq.com/posting-api/job-board/openai"))
+    out = []
+    for j in d["jobs"]:
+        if j.get("isListed") is False or j.get("employmentType") == "Intern":
+            continue
+        locs = [j.get("location") or ""] + [s.get("location") or "" for s in j.get("secondaryLocations") or []]
+        loc = " | ".join(dict.fromkeys(x for x in locs if x))
+        country = (((j.get("address") or {}).get("postalAddress") or {}).get("addressCountry") or "")
+        rec = job(j["id"], j["title"], loc, j.get("jobUrl") or j.get("applyUrl"),
+                  (j.get("publishedAt") or "")[:10], j.get("department") or j.get("team"))
+        rec["us"] = "united states" in country.lower() or is_us(loc)
+        out.append(rec)
+    return out
+
+
+def fetch_google():
+    out = []
+    for q in ['"product manager"', '"program manager"']:
+        page = 1
+        while page <= 40:
+            url = ("https://www.google.com/about/careers/applications/jobs/results?"
+                   + urllib.parse.urlencode({"q": q, "location": "United States", "page": page}))
+            m = re.search(r"AF_initDataCallback\(\{key: 'ds:1'.*?data:(.*?), sideChannel", http(url), re.S)
+            if not m:
+                raise RuntimeError("Google page format changed (ds:1 not found)")
+            d = json.loads(m.group(1))
+            rows = d[0] or []
+            for j in rows:
+                locs = [l[0] for l in (j[9] or []) if l]
+                posted = ts_to_date((j[12] or [None])[0]) if len(j) > 12 else ""
+                rec = job(j[0], j[1], " | ".join(locs),
+                          "https://www.google.com/about/careers/applications/jobs/results/%s-%s"
+                          % (j[0], slugify(j[1])), posted, j[7] if len(j) > 7 else "")
+                rec["us"] = True
+                out.append(rec)
+            total, size = d[2] or 0, d[3] or 20
+            if not rows or page * size >= total:
+                break
+            page += 1
+            time.sleep(1)
+    return out
+
+
+def fetch_eightfold(base, domain, queries, url_prefix, path="/api/apply/v2/jobs", key="positions"):
+    out = []
+    for q in queries:
+        start = 0
+        for _ in range(150):
+            url = base + path + "?" + urllib.parse.urlencode(
+                {"domain": domain, "query": q, "location": "United States", "start": start})
+            d = json.loads(http(url, headers={"Accept": "application/json"}))
+            d = d.get("data", d)
+            ps = d.get(key) or []
+            for p in ps:
+                locs = p.get("locations") or [p.get("location") or ""]
+                link = p.get("canonicalPositionUrl") or (url_prefix + str(p["id"]))
+                if p.get("positionUrl") and not p.get("canonicalPositionUrl"):
+                    link = base + p["positionUrl"]
+                out.append(job(p["id"], p.get("name") or p.get("posting_name") or "", " | ".join(locs), link,
+                               ts_to_date(p.get("postedTs") or p.get("t_create")),
+                               p.get("department") or p.get("business_unit")))
+            start += len(ps)
+            if not ps or start >= (d.get("count") or 0):
+                break
+            time.sleep(1.5)
+    return out
+
+
+MSFT_MAX_PAGES = 12  # 10 jobs per page
+
+
+def fetch_microsoft(since=None):
+    """Microsoft allows roughly one request per 30 s, so read newest-first and stop
+    once a page holds nothing posted after `since` (the last successful run)."""
+    base = "https://apply.careers.microsoft.com"
+    out = []
+    for q in ["product manager", "program manager"]:
+        for page in range(MSFT_MAX_PAGES):
+            url = base + "/api/pcsx/search?" + urllib.parse.urlencode(
+                {"domain": "microsoft.com", "query": q, "location": "United States",
+                 "start": page * 10, "sort_by": "timestamp"})
+            d = json.loads(http(url, headers={"Accept": "application/json"}, tries=6, backoff=40))["data"]
+            ps = d.get("positions") or []
+            dates = []
+            for p in ps:
+                posted = ts_to_date(p.get("postedTs"))
+                dates.append(posted)
+                out.append(job(p["id"], p.get("name", ""), " | ".join(p.get("locations") or []),
+                               base + (p.get("positionUrl") or "/careers/job/%s" % p["id"]),
+                               posted, p.get("department")))
+            time.sleep(30)
+            if not ps or (page + 1) * 10 >= (d.get("count") or 0):
+                break
+            if since and dates and max(dates) < since:
+                break
+    return out
+
+
+def fetch_netflix():
+    return fetch_eightfold("https://explore.jobs.netflix.net", "netflix.com",
+                           ["product manager", "program manager"],
+                           "https://explore.jobs.netflix.net/careers/job/")
+
+
+def fetch_apple():
+    out = []
+    for q in ['"product manager"', '"program manager"', '"product management"']:
+        page = 1
+        while page <= 40:
+            url = ("https://jobs.apple.com/en-us/search?" + urllib.parse.urlencode(
+                {"search": q, "sort": "newest", "location": "united-states-USA", "page": page}))
+            m = re.search(r'window\.__staticRouterHydrationData\s*=\s*JSON\.parse\((".*?")\);', http(url), re.S)
+            if not m:
+                raise RuntimeError("Apple page format changed (hydration data not found)")
+            v = json.loads(json.loads(m.group(1)))["loaderData"]["search"]
+            rows = v.get("searchResults") or []
+            for r in rows:
+                loc = " | ".join(l.get("name", "") for l in r.get("locations") or [])
+                rec = job(r["positionId"], r["postingTitle"], loc,
+                          "https://jobs.apple.com/en-us/details/%s/%s"
+                          % (r["positionId"], r.get("transformedPostingTitle", "")),
+                          (r.get("postDateInGMT") or "")[:10], (r.get("team") or {}).get("teamName"))
+                rec["us"] = True
+                out.append(rec)
+            if not rows or page * 20 >= (v.get("totalRecords") or 0):
+                break
+            page += 1
+            time.sleep(1)
+    return out
+
+
+def fetch_disney():
+    out = []
+    for q in ["product manager", "program manager", "product management"]:
+        page = 1
+        while page <= 20:
+            params = {
+                "ActiveFacetID": 0, "CurrentPage": page, "RecordsPerPage": 100, "Distance": 50,
+                "RadiusUnitType": 0, "Keywords": q, "Location": "United States", "ShowRadius": "False",
+                "IsPagination": "True" if page > 1 else "False",
+                "FacetFilters[0].ID": 6252001, "FacetFilters[0].FacetType": 2,
+                "FacetFilters[0].Count": 0, "FacetFilters[0].Display": "United States",
+                "FacetFilters[0].IsApplied": "true", "SearchResultsModuleName": "Search Results",
+                "SearchFiltersModuleName": "Search Filters", "SortCriteria": 0, "SortDirection": 0,
+                "SearchType": 5}
+            url = "https://www.disneycareers.com/en/search-jobs/results?" + urllib.parse.urlencode(params)
+            res = json.loads(http(url, headers={"X-Requested-With": "XMLHttpRequest"})).get("results", "")
+            items = re.findall(r'<a href="(/en/job/[^"]+)"\s+data-job-id="(\d+)"[^>]*>(.*?)</a>', res, re.S)
+            for href, jid, inner in items:
+                def grab(cls):
+                    m = re.search(r'class="%s">(.*?)<' % cls, inner, re.S)
+                    return html.unescape(m.group(1)).strip() if m else ""
+                t = re.search(r"<h2>(.*?)</h2>", inner, re.S)
+                posted = grab("job-date-posted")
+                try:
+                    posted = dt.datetime.strptime(posted.replace(".", ""), "%b %d, %Y").strftime("%Y-%m-%d")
+                except ValueError:
+                    pass
+                rec = job(jid, html.unescape(t.group(1)) if t else "", re.sub(r"\s+", " ", grab("job-location")),
+                          "https://www.disneycareers.com" + href, posted, grab("job-brand"))
+                rec["us"] = True
+                out.append(rec)
+            pages = re.search(r'data-total-pages="(\d+)"', res)
+            if not items or not pages or page >= int(pages.group(1)):
+                break
+            page += 1
+            time.sleep(1)
+    return out
+
+
+def fetch_tesla():
+    # Tesla's careers API sits behind bot protection and usually answers 403 to scripts.
+    d = json.loads(http("https://www.tesla.com/cua-api/apps/careers/state",
+                        headers={"Accept": "application/json", "Referer": "https://www.tesla.com/careers/search/"}))
+    lookup = d.get("lookup", {})
+    locs = lookup.get("locations", {})
+    depts = lookup.get("departments", {})
+    out = []
+    for j in d.get("listings", []):
+        loc = str(locs.get(str(j.get("l")), j.get("l", "")))
+        out.append(job(j["id"], j.get("t", ""), loc,
+                       "https://www.tesla.com/careers/search/job/%s-%s" % (slugify(j.get("t", "")), j["id"]),
+                       "", depts.get(str(j.get("dp")), "")))
+    return out
+
+
+COMPANIES = [
+    # key, name, fetcher, brand color, manual search link
+    ("google", "Google", fetch_google, "#1a73e8",
+     "https://www.google.com/about/careers/applications/jobs/results?q=%22product%20manager%22&location=United%20States"),
+    ("openai", "OpenAI", fetch_openai, "#10a37f", "https://openai.com/careers/search/"),
+    ("anthropic", "Anthropic", fetch_anthropic, "#d97757", "https://www.anthropic.com/jobs"),
+    ("disney", "Disney", fetch_disney, "#113ccf",
+     "https://www.disneycareers.com/en/search-jobs/product%20manager/United%20States/391/1/2/6252001/39x76/-98x5/50/2"),
+    ("netflix", "Netflix", fetch_netflix, "#e50914",
+     "https://explore.jobs.netflix.net/careers?query=product%20manager&location=United%20States"),
+    ("microsoft", "Microsoft", fetch_microsoft, "#0078d4",
+     "https://apply.careers.microsoft.com/careers?query=product%20manager&location=United%20States"),
+    ("apple", "Apple", fetch_apple, "#6e6e73",
+     "https://jobs.apple.com/en-us/search?search=%22product%20manager%22&sort=newest&location=united-states-USA"),
+    ("tesla", "Tesla", fetch_tesla, "#171a20",
+     "https://www.tesla.com/careers/search/?query=product%20manager&site=US"),
+]
+
+# --------------------------------------------------------------------------- state
+
+
+INCREMENTAL = {"microsoft"}  # companies whose list is built up over successive runs
+DETAIL_KEYS = ("title", "location", "url", "posted", "team", "type")
+
+
+def today_str():
+    try:
+        from zoneinfo import ZoneInfo
+        return dt.datetime.now(ZoneInfo(os.environ.get("TRACKER_TZ", "Asia/Seoul"))).strftime("%Y-%m-%d")
+    except Exception:
+        return dt.datetime.utcnow().strftime("%Y-%m-%d")
+
+
+def load_seen():
+    if SEEN_FILE.exists():
+        return json.loads(SEEN_FILE.read_text())
+    return {"companies": {}}
+
+
+def run():
+    today = today_str()
+    seen = load_seen()
+    results = []
+    for key, name, fetch, color, link in COMPANIES:
+        entry = {"key": key, "name": name, "color": color, "link": link, "jobs": [], "error": None}
+        print("Fetching %s ..." % name, flush=True)
+        try:
+            if key in INCREMENTAL:
+                last = seen.get("last_run", {}).get(key)
+                since = ((dt.date.fromisoformat(last) - dt.timedelta(days=3)).isoformat() if last else None)
+                raw = fetch(since)
+            else:
+                raw = fetch()
+            jobs, ids = [], set()
+            for j in raw:
+                if j["id"] in ids or not title_matches(j["title"]):
+                    continue
+                if not j.pop("us", None) and not is_us(j["location"]):
+                    continue
+                ids.add(j["id"])
+                j["type"] = role_type(j["title"])
+                jobs.append(j)
+            baseline = key not in seen["companies"]
+            known = seen["companies"].setdefault(key, {})
+            for j in jobs:
+                rec = known.setdefault(j["id"], {"first_seen": today})
+                if baseline:
+                    rec["baseline"] = True
+                rec["last_seen"] = today
+                j["first_seen"] = rec["first_seen"]
+                j["new"] = rec["first_seen"] == today and not rec.get("baseline")
+                if key in INCREMENTAL:
+                    rec["job"] = {k: j[k] for k in DETAIL_KEYS}
+            if key in INCREMENTAL:  # also list jobs collected on earlier runs
+                for jid, rec in known.items():
+                    if jid not in ids and "job" in rec:
+                        jobs.append(dict(rec["job"], id=jid, first_seen=rec["first_seen"], new=False))
+            seen.setdefault("last_run", {})[key] = today
+            cutoff = (dt.date.fromisoformat(today) - dt.timedelta(days=PRUNE_DAYS)).isoformat()
+            for jid in [i for i, r in known.items() if r.get("last_seen", "") < cutoff]:
+                del known[jid]
+            jobs.sort(key=lambda j: (j["new"], j["first_seen"], j["posted"]), reverse=True)
+            entry["jobs"] = jobs
+            entry["baseline"] = baseline
+            print("  %d matching US jobs, %d new%s" % (len(jobs), sum(j["new"] for j in jobs),
+                                                         " (first run: baseline)" if baseline else ""))
+        except Exception as e:  # keep going; show the failure on the page
+            entry["error"] = "%s: %s" % (type(e).__name__, e)
+            print("  FAILED: %s" % entry["error"])
+            traceback.print_exc(limit=1)
+        results.append(entry)
+
+    SEEN_FILE.parent.mkdir(parents=True, exist_ok=True)
+    SEEN_FILE.write_text(json.dumps(seen, indent=1, sort_keys=True))
+    JOBS_FILE.write_text(json.dumps({"date": today, "companies": results}, indent=1))
+    PAGE_FILE.parent.mkdir(parents=True, exist_ok=True)
+    PAGE_FILE.write_text(render_page(results, today))
+    print("Wrote %s" % PAGE_FILE)
+    return results, today
+
+# --------------------------------------------------------------------------- page
+
+e = html.escape
+
+
+def fmt_date(s):
+    try:
+        return dt.date.fromisoformat(s).strftime("%b %d")
+    except ValueError:
+        return s or "—"
+
+
+def job_rows(jobs, show_company=None):
+    rows = []
+    for j in jobs:
+        rows.append(
+            '<tr class="%s" data-type="%s" data-text="%s">'
+            '<td>%s<a href="%s" target="_blank" rel="noopener">%s</a>%s</td>'
+            '<td><span class="tag t-%s">%s</span></td><td>%s</td><td>%s</td><td class="d">%s</td><td class="d">%s</td></tr>'
+            % ("new" if j["new"] else "", slugify(j["type"]),
+               e((j["title"] + " " + j["location"] + " " + j["team"]).lower()),
+               '<span class="pill">NEW</span>' if j["new"] else "",
+               e(j["url"]), e(j["title"]),
+               '<span class="co" style="color:%s">%s</span>' % show_company if show_company else "",
+               slugify(j["type"]), e(j["type"]), e(j["location"]), e(j["team"]),
+               fmt_date(j["posted"]), fmt_date(j["first_seen"])))
+    return "\n".join(rows)
+
+
+TABLE_HEAD = ('<table><thead><tr><th>Role</th><th>Type</th><th>Location</th><th>Team</th>'
+              '<th>Posted</th><th>First seen</th></tr></thead><tbody>%s</tbody></table>')
+
+
+def render_page(results, today):
+    new_all = [(c, j) for c in results for j in c["jobs"] if j["new"]]
+    tabs, panels = [], []
+
+    tabs.append('<button class="tab active" data-tab="new" style="--c:#b45309">New today <b>%d</b></button>' % len(new_all))
+    if new_all:
+        body = "\n".join(job_rows([j], (c["color"], c["name"])) for c, j in new_all)
+        panels.append('<section id="p-new" class="panel active">%s</section>' % (TABLE_HEAD % body))
+    else:
+        panels.append('<section id="p-new" class="panel active"><p class="empty">No new openings since the last check.</p></section>')
+
+    for c in results:
+        n_new = sum(j["new"] for j in c["jobs"])
+        badge = '<i>+%d</i>' % n_new if n_new else ""
+        count = "!" if c["error"] else str(len(c["jobs"]))
+        tabs.append('<button class="tab" data-tab="%s" style="--c:%s">%s <b>%s</b>%s</button>'
+                    % (c["key"], c["color"], e(c["name"]), count, badge))
+        head = ('<div class="chead" style="border-color:%s"><h2>%s</h2><a href="%s" target="_blank" rel="noopener">'
+                'Open %s careers search →</a></div>' % (c["color"], e(c["name"]), e(c["link"]), e(c["name"])))
+        if c["error"]:
+            inner = ('<p class="err">Couldn\'t fetch %s automatically today (%s). Use the search link above.</p>'
+                     % (e(c["name"]), e(c["error"][:200])))
+        elif not c["jobs"]:
+            inner = '<p class="empty">No matching US openings right now.</p>'
+        else:
+            note = ('<p class="note">First run for this company: current openings are recorded as the baseline; '
+                    'anything that appears from tomorrow on is marked NEW.</p>' if c.get("baseline") else "")
+            inner = note + TABLE_HEAD % job_rows(c["jobs"])
+        panels.append('<section id="p-%s" class="panel">%s%s</section>' % (c["key"], head, inner))
+
+    total = sum(len(c["jobs"]) for c in results)
+    return PAGE_TEMPLATE % {
+        "date": dt.date.fromisoformat(today).strftime("%A, %B %d, %Y"),
+        "total": total, "new": len(new_all),
+        "updated": dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"),
+        "tabs": "\n".join(tabs), "panels": "\n".join(panels)}
+
+
+PAGE_TEMPLATE = """<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PM Job Tracker</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2129;--mute:#6b7280;--line:#e5e7eb;--new:#fff7e0;--newline:#f5b400}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:24px 28px 8px}h1{margin:0;font-size:22px}header p{margin:4px 0 0;color:var(--mute)}
+.stats b{color:var(--ink)}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 28px 0;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{border:0;background:none;padding:9px 12px 10px;font:inherit;color:var(--mute);cursor:pointer;border-bottom:3px solid transparent;border-radius:6px 6px 0 0}
+.tab b{font-weight:600;color:var(--ink);margin-left:2px}.tab i{font-style:normal;font-size:11px;font-weight:700;background:var(--newline);color:#3b2a00;border-radius:9px;padding:1px 6px;margin-left:5px}
+.tab:hover{background:#eceef2}.tab.active{color:var(--ink);border-bottom-color:var(--c);font-weight:600;background:var(--card)}
+.tools{display:flex;gap:14px;align-items:center;padding:10px 0}
+.tools input[type=search]{flex:0 1 320px;padding:7px 10px;border:1px solid var(--line);border-radius:6px;font:inherit}
+.tools select{padding:6px 8px;border:1px solid var(--line);border-radius:6px;font:inherit;background:#fff}
+.tools label{color:var(--mute);user-select:none}
+main{padding:16px 28px 40px}.panel{display:none}.panel.active{display:block}
+.chead{display:flex;justify-content:space-between;align-items:baseline;border-left:5px solid;padding-left:10px;margin-bottom:12px}
+.chead h2{margin:0;font-size:18px}.chead a{color:var(--mute);font-size:13px}
+table{width:100%%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+th{text-align:left;font-size:12px;font-weight:600;color:var(--mute);background:#fafbfc;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border-bottom:0}
+td a{color:var(--ink);text-decoration:none;font-weight:500}td a:hover{text-decoration:underline}
+td.d{white-space:nowrap;color:var(--mute)}
+tr.new td{background:var(--new)}tr.new td:first-child{box-shadow:inset 4px 0 0 var(--newline)}
+.pill{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.04em;background:var(--newline);color:#3b2a00;border-radius:4px;padding:1px 5px;margin-right:7px;vertical-align:1px}
+.co{display:block;font-size:12px;font-weight:600;margin-top:2px}
+.tag{font-size:11px;padding:2px 7px;border-radius:10px;white-space:nowrap;background:#eef2ff;color:#3730a3}
+.t-technical-pm{background:#ecfdf5;color:#065f46}.t-program,.t-technical-program{background:#fdf2f8;color:#9d174d}
+.empty,.note{color:var(--mute)}.note{font-size:13px}.err{background:#fef2f2;color:#991b1b;padding:10px 12px;border-radius:6px}
+.hide{display:none}
+</style></head><body>
+<header><h1>Product &amp; Program Manager openings, US</h1>
+<p class="stats">%(date)s · <b>%(new)d new</b> today · %(total)d open roles tracked · updated %(updated)s</p></header>
+<div class="bar"><nav class="tabs">%(tabs)s</nav>
+<div class="tools"><input type="search" id="q" placeholder="Filter by title, location or team…">
+<select id="rt"><option value="">All role types</option><option value="product">Product Manager</option>
+<option value="technical-pm">Technical PM</option><option value="technical-program">Technical Program Manager</option>
+<option value="program">Program Manager</option></select>
+<label><input type="checkbox" id="onlynew"> New only</label></div></div>
+<main>%(panels)s</main>
+<script>
+const tabs=document.querySelectorAll('.tab'),q=document.getElementById('q'),onlyNew=document.getElementById('onlynew'),rt=document.getElementById('rt');
+function apply(){const t=q.value.trim().toLowerCase();document.querySelectorAll('tbody tr').forEach(r=>{
+ r.classList.toggle('hide',(t&&!r.dataset.text.includes(t))||(onlyNew.checked&&!r.classList.contains('new'))||(rt.value&&r.dataset.type!==rt.value));});}
+function show(k){tabs.forEach(b=>b.classList.toggle('active',b.dataset.tab===k));
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='p-'+k));history.replaceState(null,'','#'+k);}
+tabs.forEach(b=>b.onclick=()=>show(b.dataset.tab));q.oninput=apply;onlyNew.onchange=apply;rt.onchange=apply;
+if(location.hash&&document.getElementById('p-'+location.hash.slice(1)))show(location.hash.slice(1));
+</script></body></html>
+"""
+
+# --------------------------------------------------------------------------- email
+
+
+def render_email(results, today, page_url):
+    new_total = sum(j["new"] for c in results for j in c["jobs"])
+    date = dt.date.fromisoformat(today).strftime("%a, %b %d")
+    parts = ['<div style="font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#1d2129;max-width:760px">',
+             '<h2 style="margin:0 0 4px">PM openings, US: %s</h2>' % date,
+             '<p style="margin:0 0 16px;color:#6b7280"><b style="color:#1d2129">%d new</b> since the last check%s</p>'
+             % (new_total, ' · <a href="%s">open full page</a>' % e(page_url) if page_url else "")]
+    # summary strip
+    cells = []
+    for c in results:
+        n_new = sum(j["new"] for j in c["jobs"])
+        val = "error" if c["error"] else "%d%s" % (len(c["jobs"]), " (+%d)" % n_new if n_new else "")
+        cells.append('<td style="padding:6px 10px;border-top:4px solid %s;background:#f6f7f9;font-size:13px">'
+                     '<b>%s</b><br><span style="color:#6b7280">%s</span></td>' % (c["color"], e(c["name"]), val))
+    parts.append('<table cellspacing="4" style="margin-bottom:18px"><tr>%s</tr></table>' % "".join(cells))
+    for c in results:
+        new = [j for j in c["jobs"] if j["new"]]
+        if not new:
+            continue
+        link = (page_url.rstrip("/") + "/#" + c["key"]) if page_url else c["link"]
+        parts.append('<h3 style="margin:18px 0 6px;padding-left:9px;border-left:5px solid %s">%s '
+                     '<span style="font-weight:400;color:#6b7280;font-size:14px">%d new · '
+                     '<a href="%s" style="color:#6b7280">all %d</a></span></h3>'
+                     % (c["color"], e(c["name"]), len(new), e(link), len(c["jobs"])))
+        rows = "".join(
+            '<tr><td style="padding:6px 8px;border-bottom:1px solid #eee;background:#fff7e0">'
+            '<span style="font-size:10px;font-weight:700;background:#f5b400;border-radius:3px;padding:1px 4px">NEW</span> '
+            '<a href="%s" style="color:#1d2129;font-weight:600">%s</a>'
+            '<div style="color:#6b7280;font-size:12px">%s · %s%s</div></td></tr>'
+            % (e(j["url"]), e(j["title"]), e(j["type"]), e(j["location"][:120]),
+               (" · " + e(j["team"])) if j["team"] else "") for j in new)
+        parts.append('<table cellspacing="0" style="width:100%%;border-collapse:collapse">%s</table>' % rows)
+    if not new_total:
+        parts.append('<p style="color:#6b7280">No new openings today.</p>')
+    errs = [c["name"] for c in results if c["error"]]
+    if errs:
+        parts.append('<p style="color:#991b1b;font-size:13px">Could not fetch: %s. Their tabs on the page link to the '
+                     'careers search instead.</p>' % ", ".join(errs))
+    parts.append("</div>")
+    subject = "PM jobs %s: %d new" % (date, new_total)
+    return subject, "".join(parts)
+
+
+def send_email(results, today):
+    user, pw, to = os.environ.get("GMAIL_USER"), os.environ.get("GMAIL_APP_PASSWORD"), os.environ.get("EMAIL_TO")
+    if not (user and pw and to):
+        print("Email skipped: GMAIL_USER / GMAIL_APP_PASSWORD / EMAIL_TO not set.")
+        return
+    subject, body = render_email(results, today, os.environ.get("PAGE_URL", ""))
+    msg = MIMEMultipart("alternative")
+    msg["Subject"], msg["From"], msg["To"] = subject, user, to
+    msg.attach(MIMEText(body, "html", "utf-8"))
+    with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=ssl.create_default_context()) as s:
+        s.login(user, pw)
+        s.sendmail(user, [a.strip() for a in to.split(",") if a.strip()], msg.as_string())
+    print("Email sent: %s" % subject)
+
+
+if __name__ == "__main__":
+    res, day = run()
+    if "--no-email" not in sys.argv:
+        send_email(res, day)
+    if all(c["error"] for c in res):
+        sys.exit("All fetchers failed.")
