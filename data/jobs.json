@@ -44,6 +44,18 @@
      "focus": ""
     },
     {
+     "id": "143165890030904006",
+     "title": "Technical Program Manager, AI2, TPU Software",
+     "location": "Sunnyvale, CA, USA",
+     "url": "https://www.google.com/about/careers/applications/jobs/results/143165890030904006-technical-program-manager-ai2-tpu-software",
+     "posted": "2026-12-14",
+     "team": "Google",
+     "type": "Technical Program",
+     "first_seen": "2026-12-14",
+     "new": true,
+     "focus": ""
+    },
+    {
      "id": "85467436815393478",
      "title": "Senior Technical Program Manager, Special Projects, Supply Strategy and Portfolio Planning",
      "location": "Kirkland, WA, USA",
@@ -5327,7 +5339,7 @@
     }
    ],
    "error": null,
-   "baseline": true
+   "baseline": false
   },
   {
    "key": "apple",
@@ -5499,18 +5511,6 @@
      "posted": "2026-12-14",
      "team": "Hardware",
      "type": "Program",
-     "first_seen": "2026-12-14",
-     "new": false,
-     "focus": ""
-    },
-    {
-     "id": "200698583",
-     "title": "Software Engineer (AI Solutions Product Manager), GSE LGS Solutions - IS&T",
-     "location": "San Francisco Bay Area",
-     "url": "https://jobs.apple.com/en-us/details/200698583/software-engineer-ai-solutions-product-manager-gse-lgs-solutions-is-t",
-     "posted": "2026-12-11",
-     "team": "Software and Services",
-     "type": "Product",
      "first_seen": "2026-12-14",
      "new": false,
      "focus": ""
@@ -6046,7 +6046,7 @@
     {
      "id": "200696091",
      "title": "Senior LiveOn Engineering Program Manager - Product Experience",
-     "location": "Cupertino",
+     "location": "Austin",
      "url": "https://jobs.apple.com/en-us/details/200696091/senior-liveon-engineering-program-manager-product-experience",
      "posted": "2026-11-20",
      "team": "Hardware",
@@ -6058,7 +6058,7 @@
     {
      "id": "200682779",
      "title": "Marketing Technology Application Product Management, Wallet, Payment and Commerce",
-     "location": "Austin",
+     "location": "Cupertino",
      "url": "https://jobs.apple.com/en-us/details/200682779/marketing-technology-application-product-management-wallet-payment-and-commerce",
      "posted": "2026-11-20",
      "team": "Marketing",
