@@ -1842,6 +1842,10 @@
     "first_seen": "2026-12-14",
     "last_seen": "2026-12-14"
    },
+   "110376872742658758": {
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
    "110606696442667718": {
     "baseline": true,
     "first_seen": "2026-12-14",
@@ -2702,6 +2706,10 @@
     "first_seen": "2026-12-14",
     "last_seen": "2026-12-14"
    },
+   "80210396845089478": {
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
    "80297203502850758": {
     "baseline": true,
     "first_seen": "2026-12-14",
@@ -2832,6 +2840,10 @@
     "first_seen": "2026-12-14",
     "last_seen": "2026-12-14"
    },
+   "85467436815393478": {
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
    "85643006488519366": {
     "baseline": true,
     "first_seen": "2026-12-14",
@@ -2879,6 +2891,10 @@
    },
    "88342273174971078": {
     "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "88414127977833158": {
     "first_seen": "2026-12-14",
     "last_seen": "2026-12-14"
    },
@@ -2954,6 +2970,10 @@
    },
    "93822857603097286": {
     "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "93868908242444998": {
     "first_seen": "2026-12-14",
     "last_seen": "2026-12-14"
    },
@@ -3057,6 +3077,10 @@
     "first_seen": "2026-12-14",
     "last_seen": "2026-12-14"
    },
+   "98547227139416774": {
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
    "98641467311825606": {
     "baseline": true,
     "first_seen": "2026-12-14",
@@ -3090,6 +3114,190 @@
    "99825950572585670": {
     "baseline": true,
     "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   }
+  },
+  "microsoft": {
+   "1970393557056066": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "job": {
+     "location": "United States, Washington, Redmond | United States, California, Mountain View",
+     "posted": "2026-12-11",
+     "team": "Product Management",
+     "title": "Principal Product Manager - CoreAI",
+     "type": "Product",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393557056066"
+    },
+    "last_seen": "2026-12-14"
+   },
+   "1970393557056111": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "job": {
+     "location": "United States, Washington, Redmond | United States, California, Mountain View",
+     "posted": "2026-12-11",
+     "team": "Product Management",
+     "title": "Principal Product Manager - CoreAI",
+     "type": "Product",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393557056111"
+    },
+    "last_seen": "2026-12-14"
+   },
+   "1970393557076113": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "job": {
+     "location": "United States, Multiple Locations, Multiple Locations",
+     "posted": "2026-12-11",
+     "team": "Product Management",
+     "title": "Principal Product Manager",
+     "type": "Product",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393557076113"
+    },
+    "last_seen": "2026-12-14"
+   },
+   "1970393557076497": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "job": {
+     "location": "United States, Multiple Locations, Multiple Locations",
+     "posted": "2026-12-11",
+     "team": "Technical Program Management",
+     "title": "Principal Technical Program Manager, AI Infrastructure",
+     "type": "Technical Program",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393557076497"
+    },
+    "last_seen": "2026-12-14"
+   },
+   "1970393557113267": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "job": {
+     "location": "United States, Washington, Redmond",
+     "posted": "2026-12-12",
+     "team": "Technical Program Management",
+     "title": "Principal Technical Program Manager",
+     "type": "Technical Program",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393557113267"
+    },
+    "last_seen": "2026-12-14"
+   },
+   "1970393557114554": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "job": {
+     "location": "United States, Washington, Redmond | United States, Massachusetts, Cambridge | United States, New York, New York | United States, California, Mountain View",
+     "posted": "2026-12-11",
+     "team": "Product Management",
+     "title": "Principal Product Manager, Responsible AI - CoreAI",
+     "type": "Product",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393557114554"
+    },
+    "last_seen": "2026-12-14"
+   },
+   "1970393557115436": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "job": {
+     "location": "United States, Washington, Quincy | United States, Washington, Wenatchee | United States, Washington, Malaga",
+     "posted": "2026-12-11",
+     "team": "Data Center Operations Management",
+     "title": "Data Center Build Program Manager",
+     "type": "Program",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393557115436"
+    },
+    "last_seen": "2026-12-14"
+   },
+   "1970393557130934": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "job": {
+     "location": "United States, Washington, Redmond",
+     "posted": "2026-12-11",
+     "team": "Product Management",
+     "title": "Principal Product Manager",
+     "type": "Product",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393557130934"
+    },
+    "last_seen": "2026-12-14"
+   },
+   "1970393557130960": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "job": {
+     "location": "United States, Washington, Redmond",
+     "posted": "2026-12-11",
+     "team": "Product Management",
+     "title": "Senior Product Manager, FoundryIQ - CoreAI",
+     "type": "Product",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393557130960"
+    },
+    "last_seen": "2026-12-14"
+   },
+   "1970393557130965": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "job": {
+     "location": "United States, Washington, Redmond | United States, California, Mountain View | United States, Oregon, Hillsboro",
+     "posted": "2026-12-11",
+     "team": "Technical Program Management",
+     "title": "Senior Technical Program Manager",
+     "type": "Technical Program",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393557130965"
+    },
+    "last_seen": "2026-12-14"
+   },
+   "1970393557131486": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "job": {
+     "location": "United States, Washington, Redmond",
+     "posted": "2026-12-11",
+     "team": "Product Management",
+     "title": "Principal Product Manager",
+     "type": "Product",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393557131486"
+    },
+    "last_seen": "2026-12-14"
+   },
+   "1970393557132196": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "job": {
+     "location": "United States, Washington, Redmond",
+     "posted": "2026-12-11",
+     "team": "Technical Program Management",
+     "title": "Principal Technical Program Manager - CoreAI",
+     "type": "Technical Program",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393557132196"
+    },
+    "last_seen": "2026-12-14"
+   },
+   "1970393557132205": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "job": {
+     "location": "United States, Multiple Locations, Multiple Locations",
+     "posted": "2026-12-11",
+     "team": "Customer Experience Program Mgmt",
+     "title": "Senior CX Program Manager",
+     "type": "Program",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393557132205"
+    },
+    "last_seen": "2026-12-14"
+   },
+   "1970393557135656": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "job": {
+     "location": "United States, Washington, Redmond | United States, California, Mountain View",
+     "posted": "2026-12-11",
+     "team": "Product Management",
+     "title": "Principal Product Manager - CoreAI",
+     "type": "Product",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393557135656"
+    },
     "last_seen": "2026-12-14"
    }
   },
@@ -3533,6 +3741,7 @@
   "apple": "2026-12-14",
   "disney": "2026-12-14",
   "google": "2026-12-14",
+  "microsoft": "2026-12-14",
   "netflix": "2026-12-14",
   "openai": "2026-12-14"
  }
