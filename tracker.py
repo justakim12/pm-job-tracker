@@ -15,6 +15,7 @@ Only the Python standard library is used.
 """
 import datetime as dt
 import html
+import http.client as http_client
 import json
 import os
 import re
@@ -35,6 +36,7 @@ ROOT = Path(__file__).resolve().parent
 SEEN_FILE = ROOT / "data" / "seen.json"
 JOBS_FILE = ROOT / "data" / "jobs.json"
 PAGE_FILE = ROOT / "docs" / "index.html"
+DESC_FILE = ROOT / "docs" / "descriptions.json"
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
 PRUNE_DAYS = 30  # forget a job after it has been gone this long
@@ -94,8 +96,33 @@ def is_us(location):
     return any(segment_is_us(p) for p in re.split(r"[|;/•]| or ", location or ""))
 
 
+ENGINEER_ROLE = re.compile(r"\b(engineer|developer|scientist|designer|researcher)s?\b", re.I)
+MANAGER_WORDS = re.compile(r"manag|\bmgr\b|\bproduct\b|\bprogram\b|\blead\b|\bhead\b|director", re.I)
+
+
 def title_matches(title):
-    return bool(TITLE_INCLUDE.search(title)) and not TITLE_EXCLUDE.search(title)
+    if not TITLE_INCLUDE.search(title) or TITLE_EXCLUDE.search(title):
+        return False
+    # Drop roles that are really engineering jobs, e.g. "Software Engineer (AI Solutions Product Manager)"
+    head = re.split(r"[(,–—|]| - ", title)[0]
+    if ENGINEER_ROLE.search(head) and not MANAGER_WORDS.search(head):
+        return False
+    return True
+
+
+def html_to_text(raw, limit=6000):
+    """Turn a job-description HTML fragment into readable plain text."""
+    if not raw:
+        return ""
+    t = html.unescape(raw) if "&lt;" in raw else raw
+    t = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", "", t)
+    t = re.sub(r"(?i)<li[^>]*>", "\n• ", t)
+    t = re.sub(r"(?i)<br\s*/?>|</(p|div|li|ul|ol|h[1-6]|tr)>", "\n", t)
+    t = re.sub(r"(?i)<h[1-6][^>]*>", "\n\n", t)
+    t = html.unescape(re.sub(r"<[^>]+>", "", t)).replace("\xa0", " ")
+    t = "\n".join(" ".join(line.split()) for line in t.splitlines())
+    t = re.sub(r"\n{3,}", "\n\n", t).strip()
+    return t if len(t) <= limit else t[:limit].rsplit(" ", 1)[0] + " …"
 
 
 def role_type(title):
@@ -143,7 +170,7 @@ def http(url, data=None, headers=None, tries=4, backoff=6):
             last = e
             if e.code not in (429, 500, 502, 503, 504):
                 raise
-        except OSError as e:  # URLError, timeouts, connection resets
+        except (OSError, http_client.IncompleteRead) as e:  # URLError, timeouts, resets, cut-off reads
             last = e
         time.sleep(backoff * (attempt + 1))
     raise last
@@ -168,10 +195,14 @@ def slugify(text):
 
 
 def fetch_anthropic():
-    d = json.loads(http("https://boards-api.greenhouse.io/v1/boards/anthropic/jobs"))
-    return [job(j["id"], j["title"], (j.get("location") or {}).get("name", ""),
-                j["absolute_url"], (j.get("first_published") or j.get("updated_at") or "")[:10])
-            for j in d["jobs"]]
+    d = json.loads(http("https://boards-api.greenhouse.io/v1/boards/anthropic/jobs?content=true"))
+    out = []
+    for j in d["jobs"]:
+        rec = job(j["id"], j["title"], (j.get("location") or {}).get("name", ""),
+                  j["absolute_url"], (j.get("first_published") or j.get("updated_at") or "")[:10])
+        rec["desc"] = html_to_text(j.get("content"))
+        out.append(rec)
+    return out
 
 
 def fetch_openai():
@@ -186,6 +217,7 @@ def fetch_openai():
         rec = job(j["id"], j["title"], loc, j.get("jobUrl") or j.get("applyUrl"),
                   (j.get("publishedAt") or "")[:10], j.get("department") or j.get("team"))
         rec["us"] = "united states" in country.lower() or is_us(loc)
+        rec["desc"] = html_to_text(j.get("descriptionHtml")) or (j.get("descriptionPlain") or "")[:6000]
         out.append(rec)
     return out
 
@@ -209,6 +241,12 @@ def fetch_google():
                           "https://www.google.com/about/careers/applications/jobs/results/%s-%s"
                           % (j[0], slugify(j[1])), posted, j[7] if len(j) > 7 else "")
                 rec["us"] = True
+
+                def part(i, heading=""):
+                    v = j[i][1] if len(j) > i and isinstance(j[i], list) and len(j[i]) > 1 else ""
+                    return (heading + "\n" + html_to_text(v)) if v else ""
+                rec["desc"] = "\n\n".join(x for x in (part(10, "About the job"), part(3, "Responsibilities"),
+                                                        part(4)) if x)
                 out.append(rec)
             total, size = d[2] or 0, d[3] or 20
             if not rows or page * size >= total:
@@ -304,6 +342,7 @@ def fetch_apple():
                           % (r["positionId"], r.get("transformedPostingTitle", "")),
                           (r.get("postDateInGMT") or "")[:10], (r.get("team") or {}).get("teamName"))
                 rec["us"] = True
+                rec["desc"] = (r.get("jobSummary") or "").strip()
                 out.append(rec)
             if not rows or page * 20 >= (v.get("totalRecords") or 0):
                 break
@@ -351,6 +390,24 @@ def fetch_disney():
     return out
 
 
+def detail_netflix(j):
+    d = json.loads(http("https://explore.jobs.netflix.net/api/apply/v2/jobs/%s?domain=netflix.com" % j["id"],
+                        headers={"Accept": "application/json"}))
+    return html_to_text(d.get("job_description"))
+
+
+def detail_disney(j):
+    h = http(j["url"])
+    m = re.search(r'class="ats-description__content"[^>]*>(.*?)<(?:div|section)[^>]*class="job-description__(?:btn|about)',
+                  h, re.S)
+    return html_to_text(m.group(1)) if m else ""
+
+
+# Companies whose search results lack descriptions: fetch each new job's page once, then cache.
+DETAIL_FETCHERS = {"netflix": detail_netflix, "disney": detail_disney}
+MAX_DETAIL_FETCHES = 80  # per company per run
+
+
 COMPANIES = [
     # key, name, fetcher, brand color, manual search link
     ("google", "Google", fetch_google, "#1a73e8",
@@ -391,6 +448,7 @@ def load_seen():
 def run():
     today = today_str()
     seen = load_seen()
+    descs = json.loads(DESC_FILE.read_text()) if DESC_FILE.exists() else {}
     results = []
     for key, name, fetch, color, link in COMPANIES:
         entry = {"key": key, "name": name, "color": color, "link": link, "jobs": [], "error": None}
@@ -430,8 +488,22 @@ def run():
             cutoff = (dt.date.fromisoformat(today) - dt.timedelta(days=PRUNE_DAYS)).isoformat()
             for jid in [i for i, r in known.items() if r.get("last_seen", "") < cutoff]:
                 del known[jid]
+            fetched = 0
             for j in jobs:
                 j["focus"] = focus_of(j)
+                dkey = key + ":" + j["id"]
+                text = j.pop("desc", "")
+                if text:
+                    descs[dkey] = text
+                elif dkey not in descs and key in DETAIL_FETCHERS and fetched < MAX_DETAIL_FETCHES:
+                    fetched += 1
+                    try:
+                        descs[dkey] = DETAIL_FETCHERS[key](j)
+                    except Exception as ex:
+                        print("  description fetch failed for %s: %s" % (j["id"], ex))
+                    time.sleep(1)
+            if key in INCREMENTAL:  # stored jobs pass through today's filters too
+                jobs = [j for j in jobs if title_matches(j["title"])]
             jobs.sort(key=lambda j: (j["new"], bool(j["focus"]), j["first_seen"], j["posted"]), reverse=True)
             entry["jobs"] = jobs
             entry["baseline"] = baseline
@@ -443,6 +515,11 @@ def run():
             traceback.print_exc(limit=1)
         results.append(entry)
 
+    live = {c["key"] + ":" + j["id"] for c in results for j in c["jobs"]}
+    failed = {c["key"] for c in results if c["error"]}
+    descs = {k: v for k, v in descs.items() if v and (k in live or k.split(":")[0] in failed)}
+    DESC_FILE.parent.mkdir(parents=True, exist_ok=True)
+    DESC_FILE.write_text(json.dumps(descs, ensure_ascii=False, sort_keys=True))
     SEEN_FILE.parent.mkdir(parents=True, exist_ok=True)
     SEEN_FILE.write_text(json.dumps(seen, indent=1, sort_keys=True))
     JOBS_FILE.write_text(json.dumps({"date": today, "companies": results}, indent=1))
@@ -463,12 +540,15 @@ def fmt_date(s):
         return s or "—"
 
 
-def job_rows(jobs, show_company=None):
+def job_rows(jobs, show_company=None, ckey=None):
     rows = []
     for j in jobs:
+        key = (ckey or j.get("company_key", "")) + ":" + j["id"]
+        fold = ('<details class="dd" data-k="%s"><summary>Description</summary><div class="desc"></div></details>'
+                % e(key))
         rows.append(
             '<tr class="%s" data-type="%s" data-focus="%s" data-text="%s">'
-            '<td>%s<a href="%s" target="_blank" rel="noopener">%s</a>%s%s</td>'
+            '<td>%s<a href="%s" target="_blank" rel="noopener">%s</a>%s%s%s</td>'
             '<td><span class="tag t-%s">%s</span></td><td>%s</td><td>%s</td><td class="d">%s</td><td class="d">%s</td></tr>'
             % ("new" if j["new"] else "", slugify(j["type"]), (j.get("focus") or "").lower(),
                e((j["title"] + " " + j["location"] + " " + j["team"]).lower()),
@@ -476,6 +556,7 @@ def job_rows(jobs, show_company=None):
                e(j["url"]), e(j["title"]),
                ' <span class="star s-%s">★ %s</span>' % (j["focus"].lower(), j["focus"]) if j.get("focus") else "",
                '<span class="co" style="color:%s">%s</span>' % show_company if show_company else "",
+               fold,
                slugify(j["type"]), e(j["type"]), e(j["location"]), e(j["team"]),
                fmt_date(j["posted"]), fmt_date(j["first_seen"])))
     return "\n".join(rows)
@@ -491,7 +572,7 @@ def render_page(results, today):
 
     tabs.append('<button class="tab active" data-tab="new" style="--c:#b45309">New today <b>%d</b></button>' % len(new_all))
     if new_all:
-        body = "\n".join(job_rows([j], (c["color"], c["name"])) for c, j in new_all)
+        body = "\n".join(job_rows([j], (c["color"], c["name"]), c["key"]) for c, j in new_all)
         panels.append('<section id="p-new" class="panel active">%s</section>' % (TABLE_HEAD % body))
     else:
         panels.append('<section id="p-new" class="panel active"><p class="empty">No new openings since the last check.</p></section>')
@@ -506,7 +587,7 @@ def render_page(results, today):
             ("Maps", "Maps &amp; location", "Roles that mention Maps, Geo, navigation, Places, location or geospatial work"),
             ("Data", "Data-related product management", "Product Manager / Technical PM roles on data, analytics, insights or measurement")):
         rows = [(c, j) for c, j in focus_all if j["focus"] == kind]
-        body = ("\n".join(job_rows([j], (c["color"], c["name"])) for c, j in rows) if rows else "")
+        body = ("\n".join(job_rows([j], (c["color"], c["name"]), c["key"]) for c, j in rows) if rows else "")
         sections.append('<div class="fhead"><h2>%s <span>%d</span></h2><p>%s</p></div>%s'
                         % (heading, len(rows), blurb,
                            TABLE_HEAD % body if rows else '<p class="empty">None open right now.</p>'))
@@ -528,7 +609,7 @@ def render_page(results, today):
         else:
             note = ('<p class="note">First run for this company: current openings are recorded as the baseline; '
                     'anything that appears from tomorrow on is marked NEW.</p>' if c.get("baseline") else "")
-            inner = note + TABLE_HEAD % job_rows(c["jobs"])
+            inner = note + TABLE_HEAD % job_rows(c["jobs"], None, c["key"])
         panels.append('<section id="p-%s" class="panel">%s%s</section>' % (c["key"], head, inner))
 
     total = sum(len(c["jobs"]) for c in results)
@@ -572,6 +653,10 @@ tr.new td{background:var(--new)}tr.new td:first-child{box-shadow:inset 4px 0 0 v
 .t-technical-pm{background:#ecfdf5;color:#065f46}.t-program,.t-technical-program{background:#fdf2f8;color:#9d174d}
 .empty,.note{color:var(--mute)}.note{font-size:13px}.err{background:#fef2f2;color:#991b1b;padding:10px 12px;border-radius:6px}
 .hide{display:none}
+.dd{margin-top:3px}.dd summary{cursor:pointer;color:var(--mute);font-size:12px;width:max-content;user-select:none}
+.dd summary:hover{color:var(--ink)}.dd[open] summary{color:var(--ink);font-weight:600}
+.desc{white-space:pre-line;font-size:13px;line-height:1.5;color:#374151;background:#fafbfc;border:1px solid var(--line);
+ border-radius:6px;padding:10px 12px;margin-top:6px;max-height:420px;overflow:auto;max-width:760px}
 .star{display:inline-block;font-size:11px;font-weight:600;border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:1px}
 .s-maps{background:#e0f2fe;color:#075985}.s-data{background:#ede9fe;color:#5b21b6}
 .fhead{margin:6px 0 10px;border-left:5px solid #7c3aed;padding-left:10px}.fhead+table{margin-bottom:28px}
@@ -595,6 +680,12 @@ function show(k){tabs.forEach(b=>b.classList.toggle('active',b.dataset.tab===k))
  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='p-'+k));history.replaceState(null,'','#'+k);}
 tabs.forEach(b=>b.onclick=()=>show(b.dataset.tab));q.oninput=apply;onlyNew.onchange=apply;rt.onchange=apply;fx.onchange=apply;
 if(location.hash&&document.getElementById('p-'+location.hash.slice(1)))show(location.hash.slice(1));
+let descP=null;
+document.addEventListener('toggle',ev=>{const d=ev.target;if(!d.classList||!d.classList.contains('dd')||!d.open||d.dataset.done)return;
+ const box=d.querySelector('.desc');box.textContent='Loading…';
+ descP=descP||fetch('descriptions.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({}));
+ descP.then(all=>{const t=all[d.dataset.k];d.dataset.done=1;
+  box.textContent=t||'No description available here. Open the posting for details.';});},true);
 </script></body></html>
 """
 
