@@ -507,10 +507,17 @@ def render_page(results, today):
     new_all = [(c, j) for c in results for j in c["jobs"] if j["new"]]
     tabs, panels = [], []
 
+    tabs.append('<button class="tab active" data-tab="new" style="--c:#b45309">New today <b>%d</b></button>' % len(new_all))
+    if new_all:
+        body = "\n".join(job_rows([j], (c["color"], c["name"])) for c, j in new_all)
+        panels.append('<section id="p-new" class="panel active">%s</section>' % (TABLE_HEAD % body))
+    else:
+        panels.append('<section id="p-new" class="panel active"><p class="empty">No new openings since the last check.</p></section>')
+
     focus_all = [(c, j) for c in results for j in c["jobs"] if j.get("focus")]
     focus_all.sort(key=lambda cj: (cj[1]["new"], cj[1]["first_seen"], cj[1]["posted"]), reverse=True)
     n_focus_new = sum(j["new"] for _, j in focus_all)
-    tabs.append('<button class="tab active" data-tab="focus" style="--c:#7c3aed">★ Maps &amp; Data <b>%d</b>%s</button>'
+    tabs.append('<button class="tab" data-tab="focus" style="--c:#7c3aed">★ Maps &amp; Data <b>%d</b>%s</button>'
                 % (len(focus_all), '<i>+%d</i>' % n_focus_new if n_focus_new else ""))
     sections = []
     for kind, heading, blurb in (
@@ -521,14 +528,7 @@ def render_page(results, today):
         sections.append('<div class="fhead"><h2>%s <span>%d</span></h2><p>%s</p></div>%s'
                         % (heading, len(rows), blurb,
                            TABLE_HEAD % body if rows else '<p class="empty">None open right now.</p>'))
-    panels.append('<section id="p-focus" class="panel active">%s</section>' % "".join(sections))
-
-    tabs.append('<button class="tab" data-tab="new" style="--c:#b45309">New today <b>%d</b></button>' % len(new_all))
-    if new_all:
-        body = "\n".join(job_rows([j], (c["color"], c["name"])) for c, j in new_all)
-        panels.append('<section id="p-new" class="panel">%s</section>' % (TABLE_HEAD % body))
-    else:
-        panels.append('<section id="p-new" class="panel"><p class="empty">No new openings since the last check.</p></section>')
+    panels.append('<section id="p-focus" class="panel">%s</section>' % "".join(sections))
 
     for c in results:
         n_new = sum(j["new"] for j in c["jobs"])
