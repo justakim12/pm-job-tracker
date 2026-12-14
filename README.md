@@ -1,7 +1,7 @@
 # PM Job Tracker
 
 Each day this checks the careers sites of Google, OpenAI, Anthropic, Disney, Netflix,
-Microsoft, Apple and Tesla for **Product Manager, Technical PM and Program Manager**
+Microsoft and Apple for **Product Manager, Technical PM and Program Manager**
 openings in the US (internships excluded). It then:
 
 - marks jobs that weren't seen on the previous run as **NEW**
@@ -33,7 +33,6 @@ openings in the US (internships excluded). It then:
 
 - **Microsoft** rate-limits heavily (about one request every 30 s), so each run reads only its newest postings,
   and its tab builds up over successive runs.
-- **Tesla** blocks automated requests, so its tab usually shows a link to Tesla's own search page.
 - A company's first successful run records a baseline, so NEW badges start appearing from the next day.
 - To change which titles match, edit `TITLE_INCLUDE` / `TITLE_EXCLUDE` in `tracker.py`.
 - To change the run time, edit the `cron` line in the workflow (it uses UTC).

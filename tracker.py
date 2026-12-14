@@ -351,22 +351,6 @@ def fetch_disney():
     return out
 
 
-def fetch_tesla():
-    # Tesla's careers API sits behind bot protection and usually answers 403 to scripts.
-    d = json.loads(http("https://www.tesla.com/cua-api/apps/careers/state",
-                        headers={"Accept": "application/json", "Referer": "https://www.tesla.com/careers/search/"}))
-    lookup = d.get("lookup", {})
-    locs = lookup.get("locations", {})
-    depts = lookup.get("departments", {})
-    out = []
-    for j in d.get("listings", []):
-        loc = str(locs.get(str(j.get("l")), j.get("l", "")))
-        out.append(job(j["id"], j.get("t", ""), loc,
-                       "https://www.tesla.com/careers/search/job/%s-%s" % (slugify(j.get("t", "")), j["id"]),
-                       "", depts.get(str(j.get("dp")), "")))
-    return out
-
-
 COMPANIES = [
     # key, name, fetcher, brand color, manual search link
     ("google", "Google", fetch_google, "#1a73e8",
@@ -381,8 +365,6 @@ COMPANIES = [
      "https://apply.careers.microsoft.com/careers?query=product%20manager&location=United%20States"),
     ("apple", "Apple", fetch_apple, "#6e6e73",
      "https://jobs.apple.com/en-us/search?search=%22product%20manager%22&sort=newest&location=united-states-USA"),
-    ("tesla", "Tesla", fetch_tesla, "#171a20",
-     "https://www.tesla.com/careers/search/?query=product%20manager&site=US"),
 ]
 
 # --------------------------------------------------------------------------- state

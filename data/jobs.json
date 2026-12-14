@@ -8530,14 +8530,6 @@
    ],
    "error": null,
    "baseline": false
-  },
-  {
-   "key": "tesla",
-   "name": "Tesla",
-   "color": "#171a20",
-   "link": "https://www.tesla.com/careers/search/?query=product%20manager&site=US",
-   "jobs": [],
-   "error": "HTTPError: HTTP Error 403: Forbidden"
   }
  ]
 }
