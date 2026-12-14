@@ -26,6 +26,7 @@ import traceback
 import urllib.error
 import urllib.parse
 import urllib.request
+from email.mime.application import MIMEApplication
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from pathlib import Path
@@ -237,7 +238,13 @@ def fetch_microsoft(since=None):
             url = base + "/api/pcsx/search?" + urllib.parse.urlencode(
                 {"domain": "microsoft.com", "query": q, "location": "United States",
                  "start": page * 10, "sort_by": "timestamp"})
-            d = json.loads(http(url, headers={"Accept": "application/json"}, tries=6, backoff=40))["data"]
+            try:
+                d = json.loads(http(url, headers={"Accept": "application/json"}, tries=6, backoff=40))["data"]
+            except urllib.error.HTTPError:
+                if not out:
+                    raise
+                print("  Microsoft rate limit hit; keeping the %d jobs fetched so far" % len(out))
+                return out
             ps = d.get("positions") or []
             dates = []
             for p in ps:
@@ -619,9 +626,12 @@ def send_email(results, today):
         print("Email skipped: GMAIL_USER / GMAIL_APP_PASSWORD / EMAIL_TO not set.")
         return
     subject, body = render_email(results, today, os.environ.get("PAGE_URL", ""))
-    msg = MIMEMultipart("alternative")
+    msg = MIMEMultipart("mixed")
     msg["Subject"], msg["From"], msg["To"] = subject, user, to
     msg.attach(MIMEText(body, "html", "utf-8"))
+    page = MIMEApplication(PAGE_FILE.read_bytes(), _subtype="html")
+    page.add_header("Content-Disposition", "attachment", filename="pm-jobs-%s.html" % today)
+    msg.attach(page)
     with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=ssl.create_default_context()) as s:
         s.login(user, pw)
         s.sendmail(user, [a.strip() for a in to.split(",") if a.strip()], msg.as_string())
