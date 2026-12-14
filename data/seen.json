@@ -1,5 +1,1597 @@
 {
  "companies": {
+  "amazon": {
+   "10376686": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10384518": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10401588": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10408084": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10419296": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10430121": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10437943": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10438213": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10440252": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10442253": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10442869": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10446544": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10448276": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10454145": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10454147": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10455123": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10456119": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10461470": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10462310": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10463013": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10463841": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10467352": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10469631": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10473100": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10473291": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10475325": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10477793": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10477796": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10481931": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10482722": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10482752": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10483233": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10486581": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10487457": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10487506": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10488452": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10490726": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10494528": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10495000": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10499366": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10501369": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10503316": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10503975": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10503977": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10507358": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10507611": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10509475": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10509770": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10512209": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10512325": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10514204": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10514206": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10514304": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10515132": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10515958": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10515964": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10516126": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10516795": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10517105": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10517477": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10517482": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10519789": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10519817": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10521663": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10522055": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10523005": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10523033": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10525020": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10528102": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10530427": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10532793": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10533084": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10534367": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10536923": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10537080": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10537925": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10538029": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10538048": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10538125": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10538134": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10539312": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10541193": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10542590": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10542608": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10544664": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10546526": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10547078": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10548535": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10551351": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10551375": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10552284": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10554557": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10554711": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10555455": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10555726": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10555727": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10556846": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10557109": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10557822": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10558064": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10558248": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10558659": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10559310": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10559676": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10560441": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10560728": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10560847": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10560884": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10561521": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10562258": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10562281": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10564444": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10565140": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10565651": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10565836": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10565853": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10566106": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10566205": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10566667": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10566703": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10567491": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10568270": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10568342": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10568423": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10569360": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10570958": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10571323": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10573333": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10573843": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10573953": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10574707": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10574871": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10575260": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10575315": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10575982": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10576037": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10576231": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10576251": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10576325": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10576929": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10577303": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10577305": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10579309": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10579469": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10579615": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10579810": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10580928": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10581571": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10581903": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10583116": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10583503": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10584203": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10584441": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10584613": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10584614": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10585997": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10586203": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10586387": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10587011": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10588353": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10588590": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10588696": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10588712": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10588978": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10589204": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10590391": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10590739": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10591144": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10591321": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10591521": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10591524": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10591727": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10592383": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10592612": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10592957": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10593699": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10593901": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10593937": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10594589": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10594892": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10596114": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10597296": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10597714": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10597858": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10598056": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10598363": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10598402": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10598616": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10598749": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10599878": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10599974": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10600026": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10600262": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10600628": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10600830": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10601629": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10601967": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10602076": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10602077": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10602119": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10602326": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10602625": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10602799": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10602821": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10602954": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10603762": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10603951": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10604767": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10604976": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10606131": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10606237": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10606464": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10606679": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10606792": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10606837": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10607233": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10607749": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10607926": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10608176": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10608307": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10608479": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10608885": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10609071": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10609423": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10609623": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10609633": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10609688": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10609689": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10609692": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10609693": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10609884": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10609961": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10609962": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10610536": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10610699": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10610714": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10610978": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10611598": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10611602": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10611659": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10612269": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10612290": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10612507": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10612803": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10612845": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10612903": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10613636": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10614026": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10614483": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10615934": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10616665": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10616683": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10617065": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10617118": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10617120": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10617126": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10617731": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10617768": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10617927": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10617970": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10618118": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10618276": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10618654": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10619088": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10619165": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10619473": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10619791": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10620492": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10620493": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10620497": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10620518": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10620525": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10620526": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10620629": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10621281": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10621464": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10621555": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10621598": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10621982": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10622128": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10622134": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10622169": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10622233": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10622459": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10622463": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10622575": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10622594": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10622599": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10622600": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10622755": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10622825": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10622827": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10623184": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10623215": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10624051": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10624055": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10624104": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10624520": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10624748": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10624750": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10624772": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10624775": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10624910": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10624931": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10625091": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10625125": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10625177": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10625200": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10625201": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10625221": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10625247": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10625886": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10626315": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10626488": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10627255": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "10627371": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "3185558": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   },
+   "3203882": {
+    "baseline": true,
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14"
+   }
+  },
   "anthropic": {
    "4989788008": {
     "baseline": true,
@@ -3741,6 +5333,7 @@
   }
  },
  "last_run": {
+  "amazon": "2026-12-14",
   "anthropic": "2026-12-14",
   "apple": "2026-12-14",
   "disney": "2026-12-14",
