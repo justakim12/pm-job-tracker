@@ -2,7 +2,7 @@ name: Daily PM job check
 
 on:
   schedule:
-    - cron: "35 23 * * *"  # 23:35 UTC = 8:35 AM Korea; the run takes ~15-25 min, so the email lands around 9 AM
+    - cron: "30 22 * * *"  # 22:30 UTC = 7:30 AM Korea; finishes well before the 8-9 AM Apps Script email
   workflow_dispatch:         # lets you run it by hand from the Actions tab
 
 permissions:

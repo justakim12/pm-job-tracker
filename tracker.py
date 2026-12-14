@@ -638,8 +638,17 @@ def send_email(results, today):
     print("Email sent: %s" % subject)
 
 
+def write_email_json(results, today):
+    """Publish the digest so a Google Apps Script trigger can send it (no SMTP password needed)."""
+    subject, body = render_email(results, today, os.environ.get("PAGE_URL", ""))
+    (PAGE_FILE.parent / "email.json").write_text(json.dumps(
+        {"date": today, "subject": subject, "html": body,
+         "generated": dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")}))
+
+
 if __name__ == "__main__":
     res, day = run()
+    write_email_json(res, day)
     if "--no-email" not in sys.argv:
         send_email(res, day)
     if all(c["error"] for c in res):

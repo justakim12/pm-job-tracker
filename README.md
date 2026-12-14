@@ -16,19 +16,18 @@ openings in the US (internships excluded). It then:
 | `data/seen.json` | Every job ID seen and when it first appeared; this is how NEW is detected |
 | `data/jobs.json` | Latest snapshot of all matching jobs |
 | `docs/index.html` | The generated page |
-| `.github/workflows/daily.yml` | Runs the tracker daily at 23:35 UTC (about 9 AM Korea time once it finishes) |
+| `.github/workflows/daily.yml` | Runs the tracker daily at 22:30 UTC (7:30 AM Korea) |
+| `apps_script/SendPmJobsEmail.gs` | Google Apps Script that emails the digest daily |
+| `docs/email.json` | The digest the Apps Script sends |
 
 ## Setup
 
-1. Create a **public** GitHub repository (GitHub Pages is free only for public repos) and push this folder to it.
-2. **Gmail app password**: in the Google account you want to send from, turn on 2-Step Verification,
-   then open https://myaccount.google.com/apppasswords and create a password.
-3. In the repo, open **Settings → Secrets and variables → Actions** and add these three repository secrets:
-   - `GMAIL_USER`: the sending Gmail address
-   - `GMAIL_APP_PASSWORD`: the 16-character app password
-   - `EMAIL_TO`: where to send the digest (separate several addresses with commas)
-4. **Settings → Pages**: under Source choose *Deploy from a branch*, then pick branch `main` and folder `/docs`.
-5. **Actions** tab: open "Daily PM job check" and click **Run workflow** to test it.
+- **Page**: GitHub Pages serves `/docs` from `main` at https://justakim12.github.io/pm-job-tracker/
+- **Schedule**: `.github/workflows/daily.yml` runs at 22:30 UTC (7:30 AM Korea) and commits the refreshed page.
+- **Email**: the run also writes `docs/email.json`. The Google Apps Script in `apps_script/SendPmJobsEmail.gs`
+  fetches it daily between 8 and 9 AM Korea time and sends it from your Gmail, with the page attached.
+  Setup steps are at the top of that file.
+- Optional SMTP alternative: set the `GMAIL_USER`, `GMAIL_APP_PASSWORD` and `EMAIL_TO` repo secrets.
 
 ## Notes
 
