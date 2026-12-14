@@ -4,9 +4,14 @@ on:
   schedule:
     - cron: "30 22 * * *"  # 22:30 UTC = 7:30 AM Korea; finishes well before the 8-9 AM Apps Script email
   workflow_dispatch:         # lets you run it by hand from the Actions tab
+  push:                      # redeploy the page when code is pushed (no re-scrape)
+    branches: [main]
+    paths: ["tracker.py", "docs/**", ".github/workflows/**"]
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: daily-pm-jobs
@@ -24,6 +29,7 @@ jobs:
           python-version: "3.12"
 
       - name: Fetch jobs, build page, send email
+        if: github.event_name != 'push'
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
@@ -32,10 +38,16 @@ jobs:
         run: python tracker.py
 
       - name: Save results
-        if: always()
+        if: always() && github.event_name != 'push'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data docs
           git diff --cached --quiet || git commit -m "Job update $(date -u +%F)"
           git push
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - uses: actions/deploy-pages@v4
