@@ -36,7 +36,8 @@ ROOT = Path(__file__).resolve().parent
 SEEN_FILE = ROOT / "data" / "seen.json"
 JOBS_FILE = ROOT / "data" / "jobs.json"
 PAGE_FILE = ROOT / "docs" / "index.html"
-DESC_FILE = ROOT / "docs" / "descriptions.json"
+DESC_DIR = ROOT / "docs" / "desc"          # one JSON file of descriptions per company
+OLD_DESC_FILE = ROOT / "docs" / "descriptions.json"
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
 PRUNE_DAYS = 30  # forget a job after it has been gone this long
@@ -128,8 +129,8 @@ def html_to_text(raw, limit=6000):
 def role_type(title):
     low = title.lower()
     if "program manag" in low or re.search(r"\btpm\b", low):
-        return "Technical Program" if "technical" in low else "Program"
-    if "technical" in low:
+        return "Technical Program" if ("technical" in low or re.search(r"\btech\b", low)) else "Program"
+    if "technical" in low or re.search(r"\W-?\s*tech\b", low):
         return "Technical PM"
     return "Product"
 
@@ -390,6 +391,36 @@ def fetch_disney():
     return out
 
 
+def fetch_amazon():
+    out = []
+    for q in ["product manager"]:  # Amazon: product roles only (its program-manager list is ~700 roles)
+        offset = 0
+        while offset < 3000:
+            url = "https://www.amazon.jobs/en/search.json?" + urllib.parse.urlencode(
+                {"base_query": q, "country": "USA", "result_limit": 100, "offset": offset, "sort": "recent"})
+            d = json.loads(http(url, headers={"Accept": "application/json"}))
+            rows = d.get("jobs") or []
+            for j in rows:
+                try:
+                    posted = dt.datetime.strptime(j.get("posted_date", ""), "%B %d, %Y").strftime("%Y-%m-%d")
+                except ValueError:
+                    posted = ""
+                rec = job(j.get("id_icims") or j["id"], j["title"], j.get("normalized_location") or j.get("location"),
+                          "https://www.amazon.jobs" + j["job_path"], posted, j.get("company_name"))
+                rec["us"] = j.get("country_code") == "USA"
+                if role_type(rec["title"]) not in ("Product", "Technical PM"):
+                    continue
+                parts = [("", j.get("description")), ("Basic qualifications", j.get("basic_qualifications")),
+                         ("Preferred qualifications", j.get("preferred_qualifications"))]
+                rec["desc"] = "\n\n".join((h + "\n" if h else "") + html_to_text(v) for h, v in parts if v)
+                out.append(rec)
+            offset += len(rows)
+            if not rows or offset >= (d.get("hits") or 0):
+                break
+            time.sleep(1)
+    return out
+
+
 def detail_netflix(j):
     d = json.loads(http("https://explore.jobs.netflix.net/api/apply/v2/jobs/%s?domain=netflix.com" % j["id"],
                         headers={"Accept": "application/json"}))
@@ -420,6 +451,8 @@ COMPANIES = [
      "https://explore.jobs.netflix.net/careers?query=product%20manager&location=United%20States"),
     ("microsoft", "Microsoft", fetch_microsoft, "#0078d4",
      "https://apply.careers.microsoft.com/careers?query=product%20manager&location=United%20States"),
+    ("amazon", "Amazon", fetch_amazon, "#ff9900",
+     "https://www.amazon.jobs/en/search?base_query=product+manager&country=USA"),
     ("apple", "Apple", fetch_apple, "#6e6e73",
      "https://jobs.apple.com/en-us/search?search=%22product%20manager%22&sort=newest&location=united-states-USA"),
 ]
@@ -448,7 +481,11 @@ def load_seen():
 def run():
     today = today_str()
     seen = load_seen()
-    descs = json.loads(DESC_FILE.read_text()) if DESC_FILE.exists() else {}
+    descs = {}
+    if OLD_DESC_FILE.exists():
+        descs.update(json.loads(OLD_DESC_FILE.read_text()))
+    for f in DESC_DIR.glob("*.json") if DESC_DIR.exists() else []:
+        descs.update(json.loads(f.read_text()))
     results = []
     for key, name, fetch, color, link in COMPANIES:
         entry = {"key": key, "name": name, "color": color, "link": link, "jobs": [], "error": None}
@@ -456,7 +493,7 @@ def run():
         try:
             if key in INCREMENTAL:
                 last = seen.get("last_run", {}).get(key)
-                since = ((dt.date.fromisoformat(last) - dt.timedelta(days=3)).isoformat() if last else None)
+                since = ((dt.date.fromisoformat(last) - dt.timedelta(days=1)).isoformat() if last else None)
                 raw = fetch(since)
             else:
                 raw = fetch()
@@ -518,8 +555,12 @@ def run():
     live = {c["key"] + ":" + j["id"] for c in results for j in c["jobs"]}
     failed = {c["key"] for c in results if c["error"]}
     descs = {k: v for k, v in descs.items() if v and (k in live or k.split(":")[0] in failed)}
-    DESC_FILE.parent.mkdir(parents=True, exist_ok=True)
-    DESC_FILE.write_text(json.dumps(descs, ensure_ascii=False, sort_keys=True))
+    DESC_DIR.mkdir(parents=True, exist_ok=True)
+    for c in results:
+        part = {k: v for k, v in descs.items() if k.split(":")[0] == c["key"]}
+        (DESC_DIR / (c["key"] + ".json")).write_text(json.dumps(part, ensure_ascii=False, sort_keys=True))
+    if OLD_DESC_FILE.exists():
+        OLD_DESC_FILE.unlink()
     SEEN_FILE.parent.mkdir(parents=True, exist_ok=True)
     SEEN_FILE.write_text(json.dumps(seen, indent=1, sort_keys=True))
     JOBS_FILE.write_text(json.dumps({"date": today, "companies": results}, indent=1))
@@ -570,7 +611,7 @@ def render_page(results, today):
     new_all = [(c, j) for c in results for j in c["jobs"] if j["new"]]
     tabs, panels = [], []
 
-    tabs.append('<button class="tab active" data-tab="new" style="--c:#b45309">New today <b>%d</b></button>' % len(new_all))
+    tabs.append('<button class="tab active sp sp-new" data-tab="new" style="--c:#d97706">New today <b>%d</b></button>' % len(new_all))
     if new_all:
         body = "\n".join(job_rows([j], (c["color"], c["name"]), c["key"]) for c, j in new_all)
         panels.append('<section id="p-new" class="panel active">%s</section>' % (TABLE_HEAD % body))
@@ -580,7 +621,7 @@ def render_page(results, today):
     focus_all = [(c, j) for c in results for j in c["jobs"] if j.get("focus")]
     focus_all.sort(key=lambda cj: (cj[1]["new"], cj[1]["first_seen"], cj[1]["posted"]), reverse=True)
     n_focus_new = sum(j["new"] for _, j in focus_all)
-    tabs.append('<button class="tab" data-tab="focus" style="--c:#7c3aed">★ Maps &amp; Data <b>%d</b>%s</button>'
+    tabs.append('<button class="tab sp sp-focus" data-tab="focus" style="--c:#7c3aed">★ Maps &amp; Data <b>%d</b>%s</button>'
                 % (len(focus_all), '<i>+%d</i>' % n_focus_new if n_focus_new else ""))
     sections = []
     for kind, heading, blurb in (
@@ -634,6 +675,11 @@ header{padding:24px 28px 8px}h1{margin:0;font-size:22px}header p{margin:4px 0 0;
 .tab{border:0;background:none;padding:9px 12px 10px;font:inherit;color:var(--mute);cursor:pointer;border-bottom:3px solid transparent;border-radius:6px 6px 0 0}
 .tab b{font-weight:600;color:var(--ink);margin-left:2px}.tab i{font-style:normal;font-size:11px;font-weight:700;background:var(--newline);color:#3b2a00;border-radius:9px;padding:1px 6px;margin-left:5px}
 .tab:hover{background:#eceef2}.tab.active{color:var(--ink);border-bottom-color:var(--c);font-weight:600;background:var(--card)}
+.tab.sp{font-weight:600;border-radius:8px 8px 0 0}
+.sp-new{background:#fff4d6;color:#92400e}.sp-new:hover{background:#ffeab0}.sp-new.active{background:#ffe7a3;color:#78350f}
+.sp-focus{background:#f1ecff;color:#6d28d9}.sp-focus:hover{background:#e6dcff}.sp-focus.active{background:#e2d6ff;color:#4c1d95}
+.sp-new b,.sp-focus b{color:inherit}.sp-focus{margin-right:14px;position:relative}
+.sp-focus:after{content:"";position:absolute;right:-9px;top:8px;bottom:10px;border-right:1px solid var(--line)}
 .tools{display:flex;gap:14px;align-items:center;padding:10px 0}
 .tools input[type=search]{flex:0 1 320px;padding:7px 10px;border:1px solid var(--line);border-radius:6px;font:inherit}
 .tools select{padding:6px 8px;border:1px solid var(--line);border-radius:6px;font:inherit;background:#fff}
@@ -680,11 +726,12 @@ function show(k){tabs.forEach(b=>b.classList.toggle('active',b.dataset.tab===k))
  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='p-'+k));history.replaceState(null,'','#'+k);}
 tabs.forEach(b=>b.onclick=()=>show(b.dataset.tab));q.oninput=apply;onlyNew.onchange=apply;rt.onchange=apply;fx.onchange=apply;
 if(location.hash&&document.getElementById('p-'+location.hash.slice(1)))show(location.hash.slice(1));
-let descP=null;
+const descP={};
 document.addEventListener('toggle',ev=>{const d=ev.target;if(!d.classList||!d.classList.contains('dd')||!d.open||d.dataset.done)return;
  const box=d.querySelector('.desc');box.textContent='Loading…';
- descP=descP||fetch('descriptions.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({}));
- descP.then(all=>{const t=all[d.dataset.k];d.dataset.done=1;
+ const co=d.dataset.k.split(':')[0];
+ descP[co]=descP[co]||fetch('desc/'+co+'.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({}));
+ descP[co].then(all=>{const t=all[d.dataset.k];d.dataset.done=1;
   box.textContent=t||'No description available here. Open the posting for details.';});},true);
 </script></body></html>
 """
