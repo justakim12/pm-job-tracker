@@ -106,6 +106,24 @@ def role_type(title):
         return "Technical PM"
     return "Product"
 
+FOCUS_MAPS = re.compile(
+    r"\bmaps?\b|\bmapping\b|\bgeo\b|geospatial|\bgis\b|\bnavigation\b|\bplaces\b|"
+    r"\blocations?\b(?!\s*-?\s*based\s+entertainment)|\bwaze\b|google\s+earth|street\s*view|"
+    r"\bspatial\b", re.I)
+FOCUS_DATA = re.compile(
+    r"\bdata\b(?!\s*cent(er|re))|analytics|bigquery|database|\binsights?\b|measurement|"
+    r"\bmetrics\b|warehouse|\betl\b|lakehouse|dataset|looker|telemetry|business\s+intelligence", re.I)
+
+
+def focus_of(j):
+    """'Maps' for map/location roles (any type), 'Data' for data-related product roles, else ''."""
+    text = j["title"] + " | " + (j.get("team") or "")
+    if FOCUS_MAPS.search(text):
+        return "Maps"
+    if j["type"] in ("Product", "Technical PM") and FOCUS_DATA.search(j["title"]):
+        return "Data"
+    return ""
+
 # --------------------------------------------------------------------------- http
 
 
@@ -132,7 +150,7 @@ def http(url, data=None, headers=None, tries=4, backoff=6):
 
 
 def job(jid, title, location, url, posted="", team=""):
-    return {"id": str(jid), "title": " ".join(title.split()), "location": location or "",
+    return {"id": str(jid), "title": " ".join(html.unescape(title).split()), "location": location or "",
             "url": url, "posted": posted or "", "team": team or ""}
 
 
@@ -430,7 +448,9 @@ def run():
             cutoff = (dt.date.fromisoformat(today) - dt.timedelta(days=PRUNE_DAYS)).isoformat()
             for jid in [i for i, r in known.items() if r.get("last_seen", "") < cutoff]:
                 del known[jid]
-            jobs.sort(key=lambda j: (j["new"], j["first_seen"], j["posted"]), reverse=True)
+            for j in jobs:
+                j["focus"] = focus_of(j)
+            jobs.sort(key=lambda j: (j["new"], bool(j["focus"]), j["first_seen"], j["posted"]), reverse=True)
             entry["jobs"] = jobs
             entry["baseline"] = baseline
             print("  %d matching US jobs, %d new%s" % (len(jobs), sum(j["new"] for j in jobs),
@@ -465,13 +485,14 @@ def job_rows(jobs, show_company=None):
     rows = []
     for j in jobs:
         rows.append(
-            '<tr class="%s" data-type="%s" data-text="%s">'
-            '<td>%s<a href="%s" target="_blank" rel="noopener">%s</a>%s</td>'
+            '<tr class="%s" data-type="%s" data-focus="%s" data-text="%s">'
+            '<td>%s<a href="%s" target="_blank" rel="noopener">%s</a>%s%s</td>'
             '<td><span class="tag t-%s">%s</span></td><td>%s</td><td>%s</td><td class="d">%s</td><td class="d">%s</td></tr>'
-            % ("new" if j["new"] else "", slugify(j["type"]),
+            % ("new" if j["new"] else "", slugify(j["type"]), (j.get("focus") or "").lower(),
                e((j["title"] + " " + j["location"] + " " + j["team"]).lower()),
                '<span class="pill">NEW</span>' if j["new"] else "",
                e(j["url"]), e(j["title"]),
+               ' <span class="star s-%s">★ %s</span>' % (j["focus"].lower(), j["focus"]) if j.get("focus") else "",
                '<span class="co" style="color:%s">%s</span>' % show_company if show_company else "",
                slugify(j["type"]), e(j["type"]), e(j["location"]), e(j["team"]),
                fmt_date(j["posted"]), fmt_date(j["first_seen"])))
@@ -486,12 +507,28 @@ def render_page(results, today):
     new_all = [(c, j) for c in results for j in c["jobs"] if j["new"]]
     tabs, panels = [], []
 
-    tabs.append('<button class="tab active" data-tab="new" style="--c:#b45309">New today <b>%d</b></button>' % len(new_all))
+    focus_all = [(c, j) for c in results for j in c["jobs"] if j.get("focus")]
+    focus_all.sort(key=lambda cj: (cj[1]["new"], cj[1]["first_seen"], cj[1]["posted"]), reverse=True)
+    n_focus_new = sum(j["new"] for _, j in focus_all)
+    tabs.append('<button class="tab active" data-tab="focus" style="--c:#7c3aed">★ Maps &amp; Data <b>%d</b>%s</button>'
+                % (len(focus_all), '<i>+%d</i>' % n_focus_new if n_focus_new else ""))
+    sections = []
+    for kind, heading, blurb in (
+            ("Maps", "Maps &amp; location", "Roles that mention Maps, Geo, navigation, Places, location or geospatial work"),
+            ("Data", "Data-related product management", "Product Manager / Technical PM roles on data, analytics, insights or measurement")):
+        rows = [(c, j) for c, j in focus_all if j["focus"] == kind]
+        body = ("\n".join(job_rows([j], (c["color"], c["name"])) for c, j in rows) if rows else "")
+        sections.append('<div class="fhead"><h2>%s <span>%d</span></h2><p>%s</p></div>%s'
+                        % (heading, len(rows), blurb,
+                           TABLE_HEAD % body if rows else '<p class="empty">None open right now.</p>'))
+    panels.append('<section id="p-focus" class="panel active">%s</section>' % "".join(sections))
+
+    tabs.append('<button class="tab" data-tab="new" style="--c:#b45309">New today <b>%d</b></button>' % len(new_all))
     if new_all:
         body = "\n".join(job_rows([j], (c["color"], c["name"])) for c, j in new_all)
-        panels.append('<section id="p-new" class="panel active">%s</section>' % (TABLE_HEAD % body))
+        panels.append('<section id="p-new" class="panel">%s</section>' % (TABLE_HEAD % body))
     else:
-        panels.append('<section id="p-new" class="panel active"><p class="empty">No new openings since the last check.</p></section>')
+        panels.append('<section id="p-new" class="panel"><p class="empty">No new openings since the last check.</p></section>')
 
     for c in results:
         n_new = sum(j["new"] for j in c["jobs"])
@@ -553,6 +590,10 @@ tr.new td{background:var(--new)}tr.new td:first-child{box-shadow:inset 4px 0 0 v
 .t-technical-pm{background:#ecfdf5;color:#065f46}.t-program,.t-technical-program{background:#fdf2f8;color:#9d174d}
 .empty,.note{color:var(--mute)}.note{font-size:13px}.err{background:#fef2f2;color:#991b1b;padding:10px 12px;border-radius:6px}
 .hide{display:none}
+.star{display:inline-block;font-size:11px;font-weight:600;border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:1px}
+.s-maps{background:#e0f2fe;color:#075985}.s-data{background:#ede9fe;color:#5b21b6}
+.fhead{margin:6px 0 10px;border-left:5px solid #7c3aed;padding-left:10px}.fhead+table{margin-bottom:28px}
+.fhead h2{margin:0;font-size:18px}.fhead h2 span{color:var(--mute);font-weight:500}.fhead p{margin:2px 0 0;color:var(--mute);font-size:13px}
 </style></head><body>
 <header><h1>Product &amp; Program Manager openings, US</h1>
 <p class="stats">%(date)s · <b>%(new)d new</b> today · %(total)d open roles tracked · updated %(updated)s</p></header>
@@ -561,15 +602,16 @@ tr.new td{background:var(--new)}tr.new td:first-child{box-shadow:inset 4px 0 0 v
 <select id="rt"><option value="">All role types</option><option value="product">Product Manager</option>
 <option value="technical-pm">Technical PM</option><option value="technical-program">Technical Program Manager</option>
 <option value="program">Program Manager</option></select>
+<select id="fx"><option value="">All roles</option><option value="maps">★ Maps only</option><option value="data">★ Data only</option></select>
 <label><input type="checkbox" id="onlynew"> New only</label></div></div>
 <main>%(panels)s</main>
 <script>
-const tabs=document.querySelectorAll('.tab'),q=document.getElementById('q'),onlyNew=document.getElementById('onlynew'),rt=document.getElementById('rt');
+const tabs=document.querySelectorAll('.tab'),q=document.getElementById('q'),onlyNew=document.getElementById('onlynew'),rt=document.getElementById('rt'),fx=document.getElementById('fx');
 function apply(){const t=q.value.trim().toLowerCase();document.querySelectorAll('tbody tr').forEach(r=>{
- r.classList.toggle('hide',(t&&!r.dataset.text.includes(t))||(onlyNew.checked&&!r.classList.contains('new'))||(rt.value&&r.dataset.type!==rt.value));});}
+ r.classList.toggle('hide',(t&&!r.dataset.text.includes(t))||(onlyNew.checked&&!r.classList.contains('new'))||(rt.value&&r.dataset.type!==rt.value)||(fx.value&&r.dataset.focus!==fx.value));});}
 function show(k){tabs.forEach(b=>b.classList.toggle('active',b.dataset.tab===k));
  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='p-'+k));history.replaceState(null,'','#'+k);}
-tabs.forEach(b=>b.onclick=()=>show(b.dataset.tab));q.oninput=apply;onlyNew.onchange=apply;rt.onchange=apply;
+tabs.forEach(b=>b.onclick=()=>show(b.dataset.tab));q.oninput=apply;onlyNew.onchange=apply;rt.onchange=apply;fx.onchange=apply;
 if(location.hash&&document.getElementById('p-'+location.hash.slice(1)))show(location.hash.slice(1));
 </script></body></html>
 """
@@ -592,6 +634,22 @@ def render_email(results, today, page_url):
         cells.append('<td style="padding:6px 10px;border-top:4px solid %s;background:#f6f7f9;font-size:13px">'
                      '<b>%s</b><br><span style="color:#6b7280">%s</span></td>' % (c["color"], e(c["name"]), val))
     parts.append('<table cellspacing="4" style="margin-bottom:18px"><tr>%s</tr></table>' % "".join(cells))
+    focus_all = [(c, j) for c in results for j in c["jobs"] if j.get("focus")]
+    focus_new = [(c, j) for c, j in focus_all if j["new"]]
+    flink = (page_url.rstrip("/") + "/#focus") if page_url else ""
+    parts.append('<div style="border:1px solid #ddd6fe;background:#f5f3ff;border-radius:8px;padding:10px 14px;margin-bottom:8px">'
+                 '<b style="color:#5b21b6">★ Maps &amp; Data roles</b> '
+                 '<span style="color:#6b7280">%d new · %d open%s</span>'
+                 % (len(focus_new), len(focus_all),
+                    ' · <a href="%s" style="color:#5b21b6">see all</a>' % e(flink) if flink else ""))
+    for c, j in focus_new:
+        parts.append('<div style="margin-top:6px"><span style="font-size:10px;font-weight:700;background:#f5b400;'
+                     'border-radius:3px;padding:1px 4px">NEW</span> <span style="font-size:11px;color:#5b21b6">★ %s</span> '
+                     '<a href="%s" style="color:#1d2129;font-weight:600">%s</a> '
+                     '<span style="color:%s;font-size:12px;font-weight:600">%s</span>'
+                     '<div style="color:#6b7280;font-size:12px">%s</div></div>'
+                     % (j["focus"], e(j["url"]), e(j["title"]), c["color"], e(c["name"]), e(j["location"][:120])))
+    parts.append('</div>')
     for c in results:
         new = [j for j in c["jobs"] if j["new"]]
         if not new:
