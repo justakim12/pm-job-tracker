@@ -1,5 +1,5 @@
 {
- "date": "2026-12-20",
+ "date": "2026-12-21",
  "companies": [
   {
    "key": "google",
@@ -1904,10 +1904,10 @@
      "focus": ""
     },
     {
-     "id": "144000754363835078",
-     "title": "Technical Program Manager III, Capacity and Supply Allocation, Google Cloud",
-     "location": "Austin, TX, USA | Sunnyvale, CA, USA",
-     "url": "https://www.google.com/about/careers/applications/jobs/results/144000754363835078-technical-program-manager-iii-capacity-and-supply-allocation-google-cloud",
+     "id": "86088102539338438",
+     "title": "Technical Program Manager III, Software Tools",
+     "location": "Austin, TX, USA | Atlanta, GA, USA | Addison, TX, USA | Reston, VA, USA | Sunnyvale, CA, USA",
+     "url": "https://www.google.com/about/careers/applications/jobs/results/86088102539338438-technical-program-manager-iii-software-tools",
      "posted": "2026-12-03",
      "team": "Google",
      "type": "Technical Program",
@@ -1916,10 +1916,10 @@
      "focus": ""
     },
     {
-     "id": "86088102539338438",
-     "title": "Technical Program Manager III, Software Tools",
-     "location": "Austin, TX, USA | Atlanta, GA, USA | Addison, TX, USA | Reston, VA, USA | Sunnyvale, CA, USA",
-     "url": "https://www.google.com/about/careers/applications/jobs/results/86088102539338438-technical-program-manager-iii-software-tools",
+     "id": "144000754363835078",
+     "title": "Technical Program Manager III, Capacity and Supply Allocation, Google Cloud",
+     "location": "Austin, TX, USA | Sunnyvale, CA, USA",
+     "url": "https://www.google.com/about/careers/applications/jobs/results/144000754363835078-technical-program-manager-iii-capacity-and-supply-allocation-google-cloud",
      "posted": "2026-12-03",
      "team": "Google",
      "type": "Technical Program",
@@ -3008,18 +3008,6 @@
      "focus": ""
     },
     {
-     "id": "97807390031651526",
-     "title": "Senior Program Manager, Logistics Network Design",
-     "location": "Atlanta, GA, USA | Chicago, IL, USA | Columbus, OH, USA | Dallas, TX, USA",
-     "url": "https://www.google.com/about/careers/applications/jobs/results/97807390031651526-senior-program-manager-logistics-network-design",
-     "posted": "2026-11-19",
-     "team": "Google",
-     "type": "Program",
-     "first_seen": "2026-12-14",
-     "new": false,
-     "focus": ""
-    },
-    {
      "id": "97220800578233030",
      "title": "Technical Program Manager, GenAI Serving Efficiency, DeepMind",
      "location": "Mountain View, CA, USA | London, UK",
@@ -3027,6 +3015,18 @@
      "posted": "2026-11-19",
      "team": "DeepMind",
      "type": "Technical Program",
+     "first_seen": "2026-12-14",
+     "new": false,
+     "focus": ""
+    },
+    {
+     "id": "97807390031651526",
+     "title": "Senior Program Manager, Logistics Network Design",
+     "location": "Atlanta, GA, USA | Chicago, IL, USA | Columbus, OH, USA | Dallas, TX, USA",
+     "url": "https://www.google.com/about/careers/applications/jobs/results/97807390031651526-senior-program-manager-logistics-network-design",
+     "posted": "2026-11-19",
+     "team": "Google",
+     "type": "Program",
      "first_seen": "2026-12-14",
      "new": false,
      "focus": ""
@@ -5148,10 +5148,10 @@
      "focus": ""
     },
     {
-     "id": "790317535096",
-     "title": "Product Manager - Games, Kids (L5)",
+     "id": "790317534842",
+     "title": "Product Manager - Games, Social Platform (L5)",
      "location": "Remote, United States",
-     "url": "https://explore.jobs.netflix.net/careers/job/790317535096",
+     "url": "https://explore.jobs.netflix.net/careers/job/790317534842",
      "posted": "2026-07-27",
      "team": "Product Management",
      "type": "Product",
@@ -5160,10 +5160,10 @@
      "focus": ""
     },
     {
-     "id": "790317534842",
-     "title": "Product Manager - Games, Social Platform (L5)",
+     "id": "790317535096",
+     "title": "Product Manager - Games, Kids (L5)",
      "location": "Remote, United States",
-     "url": "https://explore.jobs.netflix.net/careers/job/790317534842",
+     "url": "https://explore.jobs.netflix.net/careers/job/790317535096",
      "posted": "2026-07-27",
      "team": "Product Management",
      "type": "Product",
@@ -5218,6 +5218,18 @@
    "link": "https://apply.careers.microsoft.com/careers?query=product%20manager&location=United%20States",
    "jobs": [
     {
+     "id": "1970393557138346",
+     "title": "Senior Product Manager - Purview & Data Security",
+     "location": "United States, Washington, Redmond",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393557138346",
+     "posted": "2026-12-17",
+     "team": "Product Management",
+     "type": "Product",
+     "first_seen": "2026-12-18",
+     "new": false,
+     "focus": "Data"
+    },
+    {
      "id": "1970393557075674",
      "title": "Senior Technical Program Manager - Firmware - XBOX",
      "location": "United States, Washington, Redmond",
@@ -5226,7 +5238,7 @@
      "team": "Technical Program Management",
      "type": "Technical Program",
      "first_seen": "2026-12-20",
-     "new": true,
+     "new": false,
      "focus": ""
     },
     {
@@ -5238,20 +5250,8 @@
      "team": "Technical Program Management",
      "type": "Technical Program",
      "first_seen": "2026-12-20",
-     "new": true,
-     "focus": ""
-    },
-    {
-     "id": "1970393557138346",
-     "title": "Senior Product Manager - Purview & Data Security",
-     "location": "United States, Washington, Redmond",
-     "url": "https://apply.careers.microsoft.com/careers/job/1970393557138346",
-     "posted": "2026-12-17",
-     "team": "Product Management",
-     "type": "Product",
-     "first_seen": "2026-12-18",
      "new": false,
-     "focus": "Data"
+     "focus": ""
     },
     {
      "id": "1970393557131468",
@@ -5338,6 +5338,18 @@
      "focus": ""
     },
     {
+     "id": "1970393557132583",
+     "title": "Business Program Manager, Talent Aquisition",
+     "location": "United States, Multiple Locations, Multiple Locations",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393557132583",
+     "posted": "2026-12-18",
+     "team": "Business Program Management",
+     "type": "Program",
+     "first_seen": "2026-12-19",
+     "new": false,
+     "focus": ""
+    },
+    {
      "id": "1970393557136399",
      "title": "Senior Product Manager - CoreAI",
      "location": "United States, Washington, Redmond | United States, California, Mountain View",
@@ -5362,49 +5374,37 @@
      "focus": ""
     },
     {
-     "id": "1970393557132583",
-     "title": "Business Program Manager, Talent Aquisition",
-     "location": "United States, Multiple Locations, Multiple Locations",
-     "url": "https://apply.careers.microsoft.com/careers/job/1970393557132583",
-     "posted": "2026-12-18",
-     "team": "Business Program Management",
-     "type": "Program",
-     "first_seen": "2026-12-19",
-     "new": false,
-     "focus": ""
-    },
-    {
-     "id": "1970393557114029",
-     "title": "Principal Technical Program Manager - AI Infrastructure, Core Inference Engine Platform",
-     "location": "United States, Multiple Locations, Multiple Locations",
-     "url": "https://apply.careers.microsoft.com/careers/job/1970393557114029",
-     "posted": "2026-12-17",
-     "team": "Technical Program Management",
-     "type": "Technical Program",
-     "first_seen": "2026-12-19",
-     "new": false,
-     "focus": ""
-    },
-    {
-     "id": "1970393557114064",
-     "title": "Senior Technical Program Manager - AI Infrastructure, Core Inference Engine Platform",
-     "location": "United States, Multiple Locations, Multiple Locations",
-     "url": "https://apply.careers.microsoft.com/careers/job/1970393557114064",
-     "posted": "2026-12-17",
-     "team": "Technical Program Management",
-     "type": "Technical Program",
-     "first_seen": "2026-12-19",
-     "new": false,
-     "focus": ""
-    },
-    {
-     "id": "1970393557022454",
-     "title": "Principal Product Manager - CoreAI (Enterprise Security and Governance)",
      "location": "United States, Washington, Redmond | United States, California, Mountain View | United States, New York, New York | United States, Massachusetts, Boston",
-     "url": "https://apply.careers.microsoft.com/careers/job/1970393557022454",
      "posted": "2026-12-17",
      "team": "Product Management",
+     "title": "Principal Product Manager - CoreAI (Enterprise Security and Governance)",
      "type": "Product",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393557022454",
+     "id": "1970393557022454",
+     "first_seen": "2026-12-19",
+     "new": false,
+     "focus": ""
+    },
+    {
+     "location": "United States, Multiple Locations, Multiple Locations",
+     "posted": "2026-12-17",
+     "team": "Technical Program Management",
+     "title": "Principal Technical Program Manager - AI Infrastructure, Core Inference Engine Platform",
+     "type": "Technical Program",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393557114029",
+     "id": "1970393557114029",
+     "first_seen": "2026-12-19",
+     "new": false,
+     "focus": ""
+    },
+    {
+     "location": "United States, Multiple Locations, Multiple Locations",
+     "posted": "2026-12-17",
+     "team": "Technical Program Management",
+     "title": "Senior Technical Program Manager - AI Infrastructure, Core Inference Engine Platform",
+     "type": "Technical Program",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393557114064",
+     "id": "1970393557114064",
      "first_seen": "2026-12-19",
      "new": false,
      "focus": ""
@@ -5482,37 +5482,37 @@
      "focus": ""
     },
     {
-     "id": "1970393557139841",
-     "title": "Principal Product Manager",
+     "location": "United States, Washington, Redmond",
+     "posted": "2026-12-17",
+     "team": "Technical Program Management",
+     "title": "Technical Program Manager",
+     "type": "Technical Program",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393557131720",
+     "id": "1970393557131720",
+     "first_seen": "2026-12-18",
+     "new": false,
+     "focus": ""
+    },
+    {
+     "location": "United States, Washington, Redmond",
+     "posted": "2026-12-17",
+     "team": "Technical Program Management",
+     "title": "Principal Program Manager",
+     "type": "Program",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393557136350",
+     "id": "1970393557136350",
+     "first_seen": "2026-12-18",
+     "new": false,
+     "focus": ""
+    },
+    {
      "location": "United States, California, Mountain View",
-     "url": "https://apply.careers.microsoft.com/careers/job/1970393557139841",
      "posted": "2026-12-17",
      "team": "Product Management",
+     "title": "Principal Product Manager",
      "type": "Product",
-     "first_seen": "2026-12-18",
-     "new": false,
-     "focus": ""
-    },
-    {
-     "id": "1970393557136350",
-     "title": "Principal Program Manager",
-     "location": "United States, Washington, Redmond",
-     "url": "https://apply.careers.microsoft.com/careers/job/1970393557136350",
-     "posted": "2026-12-17",
-     "team": "Technical Program Management",
-     "type": "Program",
-     "first_seen": "2026-12-18",
-     "new": false,
-     "focus": ""
-    },
-    {
-     "id": "1970393557131720",
-     "title": "Technical Program Manager",
-     "location": "United States, Washington, Redmond",
-     "url": "https://apply.careers.microsoft.com/careers/job/1970393557131720",
-     "posted": "2026-12-17",
-     "team": "Technical Program Management",
-     "type": "Technical Program",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393557139841",
+     "id": "1970393557139841",
      "first_seen": "2026-12-18",
      "new": false,
      "focus": ""
@@ -6759,18 +6759,6 @@
      "posted": "2026-12-08",
      "team": "Amazon.com Services LLC",
      "type": "Product",
-     "first_seen": "2026-12-14",
-     "new": false,
-     "focus": ""
-    },
-    {
-     "id": "10622755",
-     "title": "Senior Product Manager Technical, Intelligent Payments & Gift Card Experiences, Amazon Customer Service",
-     "location": "Seattle, Washington, USA",
-     "url": "https://www.amazon.jobs/en/jobs/10622755/senior-product-manager-technical-intelligent-payments-gift-card-experiences-amazon-customer-service",
-     "posted": "2026-12-07",
-     "team": "Amazon.com Services LLC",
-     "type": "Technical PM",
      "first_seen": "2026-12-14",
      "new": false,
      "focus": ""
@@ -8168,18 +8156,6 @@
      "focus": ""
     },
     {
-     "id": "10581903",
-     "title": "Senior Product Manager Tech - Business Process Architecture, Amazon LEO",
-     "location": "Bellevue, Washington, USA",
-     "url": "https://www.amazon.jobs/en/jobs/10581903/senior-product-manager-tech-business-process-architecture-amazon-leo",
-     "posted": "2026-10-16",
-     "team": "Amazon Kuiper Manufacturing Enterprises LLC",
-     "type": "Technical PM",
-     "first_seen": "2026-12-14",
-     "new": false,
-     "focus": ""
-    },
-    {
      "id": "10581571",
      "title": "Sr. Product Manager - Tech",
      "location": "Seattle, Washington, USA",
@@ -8295,18 +8271,6 @@
      "posted": "2026-10-12",
      "team": "Amazon.com Services LLC",
      "type": "Technical PM",
-     "first_seen": "2026-12-14",
-     "new": false,
-     "focus": ""
-    },
-    {
-     "id": "10576325",
-     "title": "Sr Product Manager - Change Management, Hub Delivery",
-     "location": "Bellevue, Washington, USA",
-     "url": "https://www.amazon.jobs/en/jobs/10576325/sr-product-manager-change-management-hub-delivery",
-     "posted": "2026-10-12",
-     "team": "Amazon.com Services LLC",
-     "type": "Product",
      "first_seen": "2026-12-14",
      "new": false,
      "focus": ""
@@ -9668,18 +9632,6 @@
      "focus": ""
     },
     {
-     "id": "10437943",
-     "title": "Senior Product Manager - Technical, B2B2X/Mobility, Leo Mobility Product",
-     "location": "Redmond, Washington, USA",
-     "url": "https://www.amazon.jobs/en/jobs/10437943/senior-product-manager-technical-b2b2x-mobility-leo-mobility-product",
-     "posted": "2026-06-02",
-     "team": "Amazon Kuiper Commercial Services LLC",
-     "type": "Technical PM",
-     "first_seen": "2026-12-14",
-     "new": false,
-     "focus": ""
-    },
-    {
      "id": "10430121",
      "title": "Principal Product Manager Technical, External Services, AgentCore",
      "location": "Santa Clara, California, USA",
@@ -10748,7 +10700,7 @@
     {
      "id": "200696091",
      "title": "Senior LiveOn Engineering Program Manager - Product Experience",
-     "location": "Cupertino",
+     "location": "Austin",
      "url": "https://jobs.apple.com/en-us/details/200696091/senior-liveon-engineering-program-manager-product-experience",
      "posted": "2026-11-20",
      "team": "Hardware",
