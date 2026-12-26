@@ -1,5 +1,5 @@
 {
- "date": "2026-12-25",
+ "date": "2026-12-26",
  "companies": [
   {
    "key": "google",
@@ -7,30 +7,6 @@
    "color": "#1a73e8",
    "link": "https://www.google.com/about/careers/applications/jobs/results?q=%22product%20manager%22&location=United%20States",
    "jobs": [
-    {
-     "id": "85545824263512774",
-     "title": "Program Manager, Cloud AI GTM Programs",
-     "location": "Sunnyvale, CA, USA | New York, NY, USA | Seattle, WA, USA",
-     "url": "https://www.google.com/about/careers/applications/jobs/results/85545824263512774-program-manager-cloud-ai-gtm-programs",
-     "posted": "2026-12-24",
-     "team": "Google",
-     "type": "Program",
-     "first_seen": "2026-12-25",
-     "new": true,
-     "focus": ""
-    },
-    {
-     "id": "100516774587310790",
-     "title": "Technical Program Manager II, Global Network Solutions, Google Cloud",
-     "location": "Addison, TX, USA | Thornton, CO, USA",
-     "url": "https://www.google.com/about/careers/applications/jobs/results/100516774587310790-technical-program-manager-ii-global-network-solutions-google-cloud",
-     "posted": "2026-12-24",
-     "team": "Google",
-     "type": "Technical Program",
-     "first_seen": "2026-12-25",
-     "new": true,
-     "focus": ""
-    },
     {
      "id": "125973801664946886",
      "title": "Product Manager, Agentic Data Serving and Quality",
@@ -102,6 +78,30 @@
      "first_seen": "2026-12-14",
      "new": false,
      "focus": "Data"
+    },
+    {
+     "id": "85545824263512774",
+     "title": "Program Manager, Cloud AI GTM Programs",
+     "location": "Sunnyvale, CA, USA | New York, NY, USA | Seattle, WA, USA",
+     "url": "https://www.google.com/about/careers/applications/jobs/results/85545824263512774-program-manager-cloud-ai-gtm-programs",
+     "posted": "2026-12-24",
+     "team": "Google",
+     "type": "Program",
+     "first_seen": "2026-12-25",
+     "new": false,
+     "focus": ""
+    },
+    {
+     "id": "100516774587310790",
+     "title": "Technical Program Manager II, Global Network Solutions, Google Cloud",
+     "location": "Addison, TX, USA | Thornton, CO, USA",
+     "url": "https://www.google.com/about/careers/applications/jobs/results/100516774587310790-technical-program-manager-ii-global-network-solutions-google-cloud",
+     "posted": "2026-12-24",
+     "team": "Google",
+     "type": "Technical Program",
+     "first_seen": "2026-12-25",
+     "new": false,
+     "focus": ""
     },
     {
      "id": "73656942471324358",
@@ -4894,18 +4894,6 @@
      "focus": ""
     },
     {
-     "id": "1970393557142386",
-     "title": "Principal Product Manager - Efficiency (CoreAI)",
-     "location": "United States, Washington, Redmond",
-     "url": "https://apply.careers.microsoft.com/careers/job/1970393557142386",
-     "posted": "2026-12-23",
-     "team": "Product Management",
-     "type": "Product",
-     "first_seen": "2026-12-24",
-     "new": false,
-     "focus": ""
-    },
-    {
      "id": "1970393557147351",
      "title": "Senior Business Program Manager",
      "location": "United States, Washington, Redmond",
@@ -4942,110 +4930,110 @@
      "focus": ""
     },
     {
-     "id": "1970393557139403",
-     "title": "Principal Technical Program Manager",
+     "id": "1970393557142386",
+     "title": "Principal Product Manager - Efficiency (CoreAI)",
      "location": "United States, Washington, Redmond",
-     "url": "https://apply.careers.microsoft.com/careers/job/1970393557139403",
-     "posted": "2026-12-21",
-     "team": "Technical Program Management",
-     "type": "Technical Program",
-     "first_seen": "2026-12-22",
-     "new": false,
-     "focus": ""
-    },
-    {
-     "id": "1970393557133850",
-     "title": "Business Program Manager",
-     "location": "United States, Washington, Redmond",
-     "url": "https://apply.careers.microsoft.com/careers/job/1970393557133850",
-     "posted": "2026-12-21",
-     "team": "Business Program Management",
-     "type": "Program",
-     "first_seen": "2026-12-22",
-     "new": false,
-     "focus": ""
-    },
-    {
-     "id": "1970393557016356",
-     "title": "Principal Product Manager - Copilot Agent Builder",
-     "location": "United States, Multiple Locations, Multiple Locations | United States, Washington, Redmond",
-     "url": "https://apply.careers.microsoft.com/careers/job/1970393557016356",
-     "posted": "2026-12-21",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393557142386",
+     "posted": "2026-12-23",
      "team": "Product Management",
      "type": "Product",
-     "first_seen": "2026-12-22",
+     "first_seen": "2026-12-24",
      "new": false,
      "focus": ""
     },
     {
-     "id": "1970393557077559",
-     "title": "Principal Technical Program Manager - AI Infrastructure",
      "location": "United States, Multiple Locations, Multiple Locations",
-     "url": "https://apply.careers.microsoft.com/careers/job/1970393557077559",
-     "posted": "2026-12-21",
-     "team": "Technical Program Management",
-     "type": "Technical Program",
-     "first_seen": "2026-12-22",
-     "new": false,
-     "focus": ""
-    },
-    {
-     "id": "1970393556998516",
-     "title": "Principal CX Program Manager",
-     "location": "United States, Multiple Locations, Multiple Locations",
-     "url": "https://apply.careers.microsoft.com/careers/job/1970393556998516",
      "posted": "2026-12-21",
      "team": "Customer Experience Program Mgmt",
+     "title": "Principal CX Program Manager",
      "type": "Program",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393556998516",
+     "id": "1970393556998516",
      "first_seen": "2026-12-22",
      "new": false,
      "focus": ""
     },
     {
-     "id": "1970393557001415",
-     "title": "Senior Program Manager, Global Employee Engagement - Activation & Enablement",
      "location": "United States, Washington, Redmond",
-     "url": "https://apply.careers.microsoft.com/careers/job/1970393557001415",
      "posted": "2026-12-21",
      "team": "Corporate Social Responsibility",
+     "title": "Senior Program Manager, Global Employee Engagement - Activation & Enablement",
      "type": "Program",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393557001415",
+     "id": "1970393557001415",
      "first_seen": "2026-12-22",
      "new": false,
      "focus": ""
     },
     {
-     "id": "1970393557075674",
-     "title": "Senior Technical Program Manager - Firmware - XBOX",
-     "location": "United States, Washington, Redmond",
-     "url": "https://apply.careers.microsoft.com/careers/job/1970393557075674",
-     "posted": "2026-12-19",
-     "team": "Technical Program Management",
-     "type": "Technical Program",
-     "first_seen": "2026-12-20",
-     "new": false,
-     "focus": ""
-    },
-    {
-     "id": "1970393557109741",
-     "title": "Senior Technical Hardware Program Manager, XBOX Customization",
-     "location": "United States, Washington, Redmond",
-     "url": "https://apply.careers.microsoft.com/careers/job/1970393557109741",
-     "posted": "2026-12-19",
-     "team": "Technical Program Management",
-     "type": "Technical Program",
-     "first_seen": "2026-12-20",
-     "new": false,
-     "focus": ""
-    },
-    {
-     "id": "1970393557131468",
-     "title": "Senior Product Manager - Securing AI",
-     "location": "United States, Washington, Redmond",
-     "url": "https://apply.careers.microsoft.com/careers/job/1970393557131468",
-     "posted": "2026-12-18",
+     "location": "United States, Multiple Locations, Multiple Locations | United States, Washington, Redmond",
+     "posted": "2026-12-21",
      "team": "Product Management",
+     "title": "Principal Product Manager - Copilot Agent Builder",
      "type": "Product",
-     "first_seen": "2026-12-19",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393557016356",
+     "id": "1970393557016356",
+     "first_seen": "2026-12-22",
+     "new": false,
+     "focus": ""
+    },
+    {
+     "location": "United States, Multiple Locations, Multiple Locations",
+     "posted": "2026-12-21",
+     "team": "Technical Program Management",
+     "title": "Principal Technical Program Manager - AI Infrastructure",
+     "type": "Technical Program",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393557077559",
+     "id": "1970393557077559",
+     "first_seen": "2026-12-22",
+     "new": false,
+     "focus": ""
+    },
+    {
+     "location": "United States, Washington, Redmond",
+     "posted": "2026-12-21",
+     "team": "Business Program Management",
+     "title": "Business Program Manager",
+     "type": "Program",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393557133850",
+     "id": "1970393557133850",
+     "first_seen": "2026-12-22",
+     "new": false,
+     "focus": ""
+    },
+    {
+     "location": "United States, Washington, Redmond",
+     "posted": "2026-12-21",
+     "team": "Technical Program Management",
+     "title": "Principal Technical Program Manager",
+     "type": "Technical Program",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393557139403",
+     "id": "1970393557139403",
+     "first_seen": "2026-12-22",
+     "new": false,
+     "focus": ""
+    },
+    {
+     "location": "United States, Washington, Redmond",
+     "posted": "2026-12-19",
+     "team": "Technical Program Management",
+     "title": "Senior Technical Program Manager - Firmware - XBOX",
+     "type": "Technical Program",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393557075674",
+     "id": "1970393557075674",
+     "first_seen": "2026-12-20",
+     "new": false,
+     "focus": ""
+    },
+    {
+     "location": "United States, Washington, Redmond",
+     "posted": "2026-12-19",
+     "team": "Technical Program Management",
+     "title": "Senior Technical Hardware Program Manager, XBOX Customization",
+     "type": "Technical Program",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393557109741",
+     "id": "1970393557109741",
+     "first_seen": "2026-12-20",
      "new": false,
      "focus": ""
     },
@@ -5069,6 +5057,18 @@
      "type": "Product",
      "url": "https://apply.careers.microsoft.com/careers/job/1970393557130892",
      "id": "1970393557130892",
+     "first_seen": "2026-12-19",
+     "new": false,
+     "focus": ""
+    },
+    {
+     "location": "United States, Washington, Redmond",
+     "posted": "2026-12-18",
+     "team": "Product Management",
+     "title": "Senior Product Manager - Securing AI",
+     "type": "Product",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393557131468",
+     "id": "1970393557131468",
      "first_seen": "2026-12-19",
      "new": false,
      "focus": ""
@@ -5638,13 +5638,13 @@
      "focus": ""
     },
     {
-     "id": "1970393557132205",
-     "title": "Senior CX Program Manager",
      "location": "United States, Multiple Locations, Multiple Locations",
-     "url": "https://apply.careers.microsoft.com/careers/job/1970393557132205",
      "posted": "2026-12-21",
      "team": "Customer Experience Program Mgmt",
+     "title": "Senior CX Program Manager",
      "type": "Program",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393557132205",
+     "id": "1970393557132205",
      "first_seen": "2026-12-14",
      "new": false,
      "focus": ""
@@ -5816,18 +5816,6 @@
    "link": "https://www.amazon.jobs/en/search?base_query=product+manager&country=USA",
    "jobs": [
     {
-     "id": "10637355",
-     "title": "Senior Product Manager, Amazon Air Speed & Yield Management",
-     "location": "Bellevue, Washington, USA",
-     "url": "https://www.amazon.jobs/en/jobs/10637355/senior-product-manager-amazon-air-speed-yield-management",
-     "posted": "2026-12-24",
-     "team": "Amazon.com Services LLC",
-     "type": "Product",
-     "first_seen": "2026-12-25",
-     "new": true,
-     "focus": ""
-    },
-    {
      "id": "10621598",
      "title": "Principal Product Manager - Technical, AWS Insights and Optimizations, AWS Insights and Optimizations",
      "location": "Seattle, Washington, USA",
@@ -5946,6 +5934,18 @@
      "first_seen": "2026-12-14",
      "new": false,
      "focus": "Data"
+    },
+    {
+     "id": "10637355",
+     "title": "Senior Product Manager, Amazon Air Speed & Yield Management",
+     "location": "Bellevue, Washington, USA",
+     "url": "https://www.amazon.jobs/en/jobs/10637355/senior-product-manager-amazon-air-speed-yield-management",
+     "posted": "2026-12-24",
+     "team": "Amazon.com Services LLC",
+     "type": "Product",
+     "first_seen": "2026-12-25",
+     "new": false,
+     "focus": ""
     },
     {
      "id": "10636977",
@@ -8852,18 +8852,6 @@
      "focus": ""
     },
     {
-     "id": "10523005",
-     "title": "Senior Product Manager - Technical, Leo Space Engineering Applications",
-     "location": "Redmond, Washington, USA",
-     "url": "https://www.amazon.jobs/en/jobs/10523005/senior-product-manager-technical-leo-space-engineering-applications",
-     "posted": "2026-08-31",
-     "team": "Amazon Kuiper Manufacturing Enterprises LLC",
-     "type": "Technical PM",
-     "first_seen": "2026-12-14",
-     "new": false,
-     "focus": ""
-    },
-    {
      "id": "10517482",
      "title": "Sr. Product Manager - Tech, AI, R2L AI Product",
      "location": "Bellevue, Washington, USA",
@@ -9422,18 +9410,6 @@
      "url": "https://www.amazon.jobs/en/jobs/10430121/principal-product-manager-technical-external-services-agentcore",
      "posted": "2026-05-26",
      "team": "Amazon Development Center U.S., Inc.",
-     "type": "Technical PM",
-     "first_seen": "2026-12-14",
-     "new": false,
-     "focus": ""
-    },
-    {
-     "id": "10419296",
-     "title": "Senior Product Manager - Technical, Seller Fees Science & Tech",
-     "location": "Seattle, Washington, USA",
-     "url": "https://www.amazon.jobs/en/jobs/10419296/senior-product-manager-technical-seller-fees-science-tech",
-     "posted": "2026-05-13",
-     "team": "Amazon.com Services LLC",
      "type": "Technical PM",
      "first_seen": "2026-12-14",
      "new": false,
