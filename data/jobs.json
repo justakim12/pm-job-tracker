@@ -1,5 +1,5 @@
 {
- "date": "2026-12-27",
+ "date": "2026-12-28",
  "companies": [
   {
    "key": "google",
@@ -3756,7 +3756,7 @@
      "team": "",
      "type": "Program",
      "first_seen": "2026-12-27",
-     "new": true,
+     "new": false,
      "focus": ""
     },
     {
@@ -4764,10 +4764,10 @@
      "focus": ""
     },
     {
-     "id": "790317534842",
-     "title": "Product Manager - Games, Social Platform (L5)",
+     "id": "790317535096",
+     "title": "Product Manager - Games, Kids (L5)",
      "location": "Remote, United States",
-     "url": "https://explore.jobs.netflix.net/careers/job/790317534842",
+     "url": "https://explore.jobs.netflix.net/careers/job/790317535096",
      "posted": "2026-07-27",
      "team": "Product Management",
      "type": "Product",
@@ -4776,10 +4776,10 @@
      "focus": ""
     },
     {
-     "id": "790317535096",
-     "title": "Product Manager - Games, Kids (L5)",
+     "id": "790317534842",
+     "title": "Product Manager - Games, Social Platform (L5)",
      "location": "Remote, United States",
-     "url": "https://explore.jobs.netflix.net/careers/job/790317535096",
+     "url": "https://explore.jobs.netflix.net/careers/job/790317534842",
      "posted": "2026-07-27",
      "team": "Product Management",
      "type": "Product",
@@ -4894,6 +4894,18 @@
      "focus": ""
     },
     {
+     "id": "1970393557142386",
+     "title": "Principal Product Manager - Efficiency (CoreAI)",
+     "location": "United States, Washington, Redmond",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393557142386",
+     "posted": "2026-12-23",
+     "team": "Product Management",
+     "type": "Product",
+     "first_seen": "2026-12-24",
+     "new": false,
+     "focus": ""
+    },
+    {
      "id": "1970393557147351",
      "title": "Senior Business Program Manager",
      "location": "United States, Washington, Redmond",
@@ -4930,14 +4942,38 @@
      "focus": ""
     },
     {
-     "id": "1970393557142386",
-     "title": "Principal Product Manager - Efficiency (CoreAI)",
+     "id": "1970393557139403",
+     "title": "Principal Technical Program Manager",
      "location": "United States, Washington, Redmond",
-     "url": "https://apply.careers.microsoft.com/careers/job/1970393557142386",
-     "posted": "2026-12-23",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393557139403",
+     "posted": "2026-12-21",
+     "team": "Technical Program Management",
+     "type": "Technical Program",
+     "first_seen": "2026-12-22",
+     "new": false,
+     "focus": ""
+    },
+    {
+     "id": "1970393557133850",
+     "title": "Business Program Manager",
+     "location": "United States, Washington, Redmond",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393557133850",
+     "posted": "2026-12-21",
+     "team": "Business Program Management",
+     "type": "Program",
+     "first_seen": "2026-12-22",
+     "new": false,
+     "focus": ""
+    },
+    {
+     "id": "1970393557016356",
+     "title": "Principal Product Manager - Copilot Agent Builder",
+     "location": "United States, Multiple Locations, Multiple Locations | United States, Washington, Redmond",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393557016356",
+     "posted": "2026-12-21",
      "team": "Product Management",
      "type": "Product",
-     "first_seen": "2026-12-24",
+     "first_seen": "2026-12-22",
      "new": false,
      "focus": ""
     },
@@ -4966,18 +5002,6 @@
      "focus": ""
     },
     {
-     "location": "United States, Multiple Locations, Multiple Locations | United States, Washington, Redmond",
-     "posted": "2026-12-21",
-     "team": "Product Management",
-     "title": "Principal Product Manager - Copilot Agent Builder",
-     "type": "Product",
-     "url": "https://apply.careers.microsoft.com/careers/job/1970393557016356",
-     "id": "1970393557016356",
-     "first_seen": "2026-12-22",
-     "new": false,
-     "focus": ""
-    },
-    {
      "location": "United States, Multiple Locations, Multiple Locations",
      "posted": "2026-12-21",
      "team": "Technical Program Management",
@@ -4985,30 +5009,6 @@
      "type": "Technical Program",
      "url": "https://apply.careers.microsoft.com/careers/job/1970393557077559",
      "id": "1970393557077559",
-     "first_seen": "2026-12-22",
-     "new": false,
-     "focus": ""
-    },
-    {
-     "location": "United States, Washington, Redmond",
-     "posted": "2026-12-21",
-     "team": "Business Program Management",
-     "title": "Business Program Manager",
-     "type": "Program",
-     "url": "https://apply.careers.microsoft.com/careers/job/1970393557133850",
-     "id": "1970393557133850",
-     "first_seen": "2026-12-22",
-     "new": false,
-     "focus": ""
-    },
-    {
-     "location": "United States, Washington, Redmond",
-     "posted": "2026-12-21",
-     "team": "Technical Program Management",
-     "title": "Principal Technical Program Manager",
-     "type": "Technical Program",
-     "url": "https://apply.careers.microsoft.com/careers/job/1970393557139403",
-     "id": "1970393557139403",
      "first_seen": "2026-12-22",
      "new": false,
      "focus": ""
@@ -10484,7 +10484,7 @@
     {
      "id": "200696091",
      "title": "Senior LiveOn Engineering Program Manager - Product Experience",
-     "location": "Cupertino",
+     "location": "Austin",
      "url": "https://jobs.apple.com/en-us/details/200696091/senior-liveon-engineering-program-manager-product-experience",
      "posted": "2026-11-20",
      "team": "Hardware",
@@ -10496,7 +10496,7 @@
     {
      "id": "200682779",
      "title": "Marketing Technology Application Product Management, Wallet, Payment and Commerce",
-     "location": "Cupertino",
+     "location": "Austin",
      "url": "https://jobs.apple.com/en-us/details/200682779/marketing-technology-application-product-management-wallet-payment-and-commerce",
      "posted": "2026-11-20",
      "team": "Marketing",
