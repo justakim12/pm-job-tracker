@@ -16,17 +16,17 @@ openings in the US (internships excluded). It then:
 | `data/seen.json` | Every job ID seen and when it first appeared; this is how NEW is detected |
 | `data/jobs.json` | Latest snapshot of all matching jobs |
 | `docs/index.html` | The generated page |
-| `.github/workflows/daily.yml` | Runs the tracker daily at 22:30 UTC (7:30 AM Korea) |
+| `.github/workflows/daily.yml` | Runs the tracker daily at 17:00 UTC (2:00 AM Korea) |
 | `apps_script/SendPmJobsEmail.gs` | Google Apps Script that emails the digest daily |
 | `docs/email.json` | The digest the Apps Script sends |
 
 ## Setup
 
 - **Page**: GitHub Pages serves `/docs` from `main` at https://justakim12.github.io/pm-job-tracker/
-- **Schedule**: `.github/workflows/daily.yml` runs at 22:30 UTC (7:30 AM Korea) and commits the refreshed page.
+- **Schedule**: `.github/workflows/daily.yml` runs at 17:00 UTC (2:00 AM Korea) and commits the refreshed page.
 - **Email**: the run also writes `docs/email.json`. The Google Apps Script in `apps_script/SendPmJobsEmail.gs`
   fetches it daily between 8 and 9 AM Korea time and sends it from your Gmail, with the page attached.
-  Setup steps are at the top of that file.
+  Each message shows when the tracker saved the job snapshot, to the second in Korea time. Copy the script into the existing Apps Script project and save it. An existing 8–9 AM trigger can stay in place.
 - Optional SMTP alternative: set the `GMAIL_USER`, `GMAIL_APP_PASSWORD` and `EMAIL_TO` repo secrets.
 
 ## Notes

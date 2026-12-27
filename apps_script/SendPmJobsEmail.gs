@@ -1,6 +1,6 @@
 /**
  * Daily PM job email, sent from your own Gmail by Google Apps Script.
- * GitHub Actions refreshes the page at about 7:30 AM Korea time; this script mails it.
+ * GitHub Actions is scheduled for 2:00 AM Korea time; this script mails it.
  *
  * Setup (once):
  *   1. https://script.google.com → New project → paste this file → Save.
@@ -19,10 +19,11 @@ function sendPmJobsEmail() {
   const today = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd');
   let subject = meta.subject;
   let html = meta.html;
-  if (meta.date !== today) {  // GitHub run didn't finish today
+  if (meta.date !== today) {
     subject += ' (not updated today)';
-    html = '<p style="color:#991b1b">The tracker has not updated since ' + meta.date +
-           '. Check the Actions tab on GitHub.</p>' + html;
+    html = '<p style="color:#991b1b">Today’s digest was unavailable at send time. ' +
+           'The counts below are from the previous report. ' +
+           '<a href="https://github.com/justakim12/pm-job-tracker/actions">Check GitHub Actions</a>.</p>' + html;
   }
   MailApp.sendEmail({to: SEND_TO, subject: subject, htmlBody: html, attachments: [page]});
 }

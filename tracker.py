@@ -564,10 +564,11 @@ def run():
     SEEN_FILE.parent.mkdir(parents=True, exist_ok=True)
     SEEN_FILE.write_text(json.dumps(seen, indent=1, sort_keys=True))
     JOBS_FILE.write_text(json.dumps({"date": today, "companies": results}, indent=1))
+    updated = dt.datetime.now(dt.timezone(dt.timedelta(hours=9)))
     PAGE_FILE.parent.mkdir(parents=True, exist_ok=True)
     PAGE_FILE.write_text(render_page(results, today))
     print("Wrote %s" % PAGE_FILE)
-    return results, today
+    return results, today, updated
 
 # --------------------------------------------------------------------------- page
 
@@ -739,13 +740,21 @@ document.addEventListener('toggle',ev=>{const d=ev.target;if(!d.classList||!d.cl
 # --------------------------------------------------------------------------- email
 
 
-def render_email(results, today, page_url):
+def render_email(results, today, page_url, updated):
     new_total = sum(j["new"] for c in results for j in c["jobs"])
     date = dt.date.fromisoformat(today).strftime("%a, %b %d")
     parts = ['<div style="font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#1d2129;max-width:760px">',
              '<h2 style="margin:0 0 4px">PM openings, US: %s</h2>' % date,
              '<p style="margin:0 0 16px;color:#6b7280"><b style="color:#1d2129">%d new</b> since the last check%s</p>'
              % (new_total, ' · <a href="%s">open full page</a>' % e(page_url) if page_url else "")]
+    if all(c["error"] for c in results):
+        status = "Job refresh failed"
+    elif any(c["error"] for c in results):
+        status = "Jobs last updated (partial refresh)"
+    else:
+        status = "Jobs last updated"
+    parts.insert(2, '<p style="margin:0 0 6px;color:#475569">%s: <b>%s</b></p>'
+                 % (status, updated.strftime("%Y-%m-%d %H:%M:%S KST")))
     # summary strip
     cells = []
     for c in results:
@@ -798,12 +807,12 @@ def render_email(results, today, page_url):
     return subject, "".join(parts)
 
 
-def send_email(results, today):
+def send_email(results, today, updated):
     user, pw, to = os.environ.get("GMAIL_USER"), os.environ.get("GMAIL_APP_PASSWORD"), os.environ.get("EMAIL_TO")
     if not (user and pw and to):
         print("Email skipped: GMAIL_USER / GMAIL_APP_PASSWORD / EMAIL_TO not set.")
         return
-    subject, body = render_email(results, today, os.environ.get("PAGE_URL", ""))
+    subject, body = render_email(results, today, os.environ.get("PAGE_URL", ""), updated)
     msg = MIMEMultipart("mixed")
     msg["Subject"], msg["From"], msg["To"] = subject, user, to
     msg.attach(MIMEText(body, "html", "utf-8"))
@@ -816,18 +825,18 @@ def send_email(results, today):
     print("Email sent: %s" % subject)
 
 
-def write_email_json(results, today):
+def write_email_json(results, today, updated):
     """Publish the digest so a Google Apps Script trigger can send it (no SMTP password needed)."""
-    subject, body = render_email(results, today, os.environ.get("PAGE_URL", ""))
+    subject, body = render_email(results, today, os.environ.get("PAGE_URL", ""), updated)
     (PAGE_FILE.parent / "email.json").write_text(json.dumps(
         {"date": today, "subject": subject, "html": body,
          "generated": dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")}))
 
 
 if __name__ == "__main__":
-    res, day = run()
-    write_email_json(res, day)
+    res, day, updated = run()
+    write_email_json(res, day, updated)
     if "--no-email" not in sys.argv:
-        send_email(res, day)
+        send_email(res, day, updated)
     if all(c["error"] for c in res):
         sys.exit("All fetchers failed.")

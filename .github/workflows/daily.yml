@@ -2,7 +2,7 @@ name: Daily PM job check
 
 on:
   schedule:
-    - cron: "30 22 * * *"  # 22:30 UTC = 7:30 AM Korea; finishes well before the 8-9 AM Apps Script email
+    - cron: "0 17 * * *"  # 02:00 KST, allowing for delays before the 8–9 AM email
   workflow_dispatch:         # lets you run it by hand from the Actions tab
   push:                      # redeploy the page when code is pushed (no re-scrape)
     branches: [main]
@@ -43,7 +43,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data docs
-          git diff --cached --quiet || git commit -m "Job update $(date -u +%F)"
+          git diff --cached --quiet || git commit -m "Job update $(TZ=Asia/Seoul date +%F)"
           git push
 
       - uses: actions/configure-pages@v5
