@@ -1,5 +1,5 @@
 {
- "date": "2026-12-26",
+ "date": "2026-12-27",
  "companies": [
   {
    "key": "google",
@@ -3748,6 +3748,18 @@
    "link": "https://www.anthropic.com/jobs",
    "jobs": [
     {
+     "id": "5516474008",
+     "title": "Legal Program Manager, AI Model Development",
+     "location": "San Francisco, CA | New York City, NY",
+     "url": "https://job-boards.greenhouse.io/anthropic/jobs/5516474008",
+     "posted": "2026-12-26",
+     "team": "",
+     "type": "Program",
+     "first_seen": "2026-12-27",
+     "new": true,
+     "focus": ""
+    },
+    {
      "id": "5433952008",
      "title": "Senior Compliance Program Manager, Political Law",
      "location": "San Francisco, CA | New York City, NY | Washington, DC",
@@ -3815,18 +3827,6 @@
      "posted": "2026-12-11",
      "team": "",
      "type": "Product",
-     "first_seen": "2026-12-14",
-     "new": false,
-     "focus": ""
-    },
-    {
-     "id": "5508322008",
-     "title": "Program Manager, Corporate Accounting",
-     "location": "San Francisco, CA",
-     "url": "https://job-boards.greenhouse.io/anthropic/jobs/5508322008",
-     "posted": "2026-12-11",
-     "team": "",
-     "type": "Program",
      "first_seen": "2026-12-14",
      "new": false,
      "focus": ""
@@ -10484,7 +10484,7 @@
     {
      "id": "200696091",
      "title": "Senior LiveOn Engineering Program Manager - Product Experience",
-     "location": "Austin",
+     "location": "Cupertino",
      "url": "https://jobs.apple.com/en-us/details/200696091/senior-liveon-engineering-program-manager-product-experience",
      "posted": "2026-11-20",
      "team": "Hardware",
@@ -10496,7 +10496,7 @@
     {
      "id": "200682779",
      "title": "Marketing Technology Application Product Management, Wallet, Payment and Commerce",
-     "location": "Austin",
+     "location": "Cupertino",
      "url": "https://jobs.apple.com/en-us/details/200682779/marketing-technology-application-product-management-wallet-payment-and-commerce",
      "posted": "2026-11-20",
      "team": "Marketing",
