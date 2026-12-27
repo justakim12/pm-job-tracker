@@ -37,3 +37,25 @@ openings in the US (internships excluded). It then:
 - To change which titles match, edit `TITLE_INCLUDE` / `TITLE_EXCLUDE` in `tracker.py`.
 - To change the run time, edit the `cron` line in the workflow (it uses UTC).
 - Run it locally with `python3 tracker.py --no-email`.
+
+## Preview changes before deployment
+
+On macOS, double-click **Preview.command** in the repository after editing
+`tracker.py`. Or run these commands from the repository with Python 3.12 and Git.
+
+```sh
+python3 preview.py --open          # Dec 24, 2026 sample, with 11 new PM roles
+python3 preview.py --latest --open # Latest locally saved data
+python3 preview.py                 # Rebuild, then refresh the existing tabs
+```
+
+Both pages use the current Python templates. The sample reads commit
+`e2495c2` from local Git history, so use a full clone or choose `--latest`.
+Open `preview-output/email.html` or `preview-output/tracker.html` directly
+if browser launch is unavailable. The preview embeds saved descriptions for
+offline use and links the email to the local tracker. It uses the saved digest
+generation time for historical snapshots. Gmail rendering and Apps Script
+delivery warnings are outside this preview.
+
+Previewing never scrapes, sends email, changes tracked job data, or deploys.
+The output directory is ignored by Git and is outside the Pages folder.

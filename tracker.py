@@ -608,7 +608,7 @@ TABLE_HEAD = ('<table><thead><tr><th>Role</th><th>Type</th><th>Location</th><th>
               '<th>Posted</th><th>First seen</th></tr></thead><tbody>%s</tbody></table>')
 
 
-def render_page(results, today):
+def render_page(results, today, *, snapshot_time=None, embedded_descriptions=None):
     new_all = [(c, j) for c in results for j in c["jobs"] if j["new"]]
     tabs, panels = [], []
 
@@ -658,7 +658,8 @@ def render_page(results, today):
     return PAGE_TEMPLATE % {
         "date": dt.date.fromisoformat(today).strftime("%A, %B %d, %Y"),
         "total": total, "new": len(new_all),
-        "updated": dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"),
+        "descriptions": json.dumps(embedded_descriptions or {}).replace("<", r"<"),
+        "updated": (snapshot_time or dt.datetime.utcnow()).strftime("%Y-%m-%d %H:%M UTC"),
         "tabs": "\n".join(tabs), "panels": "\n".join(panels)}
 
 
@@ -728,6 +729,9 @@ function show(k){tabs.forEach(b=>b.classList.toggle('active',b.dataset.tab===k))
 tabs.forEach(b=>b.onclick=()=>show(b.dataset.tab));q.oninput=apply;onlyNew.onchange=apply;rt.onchange=apply;fx.onchange=apply;
 if(location.hash&&document.getElementById('p-'+location.hash.slice(1)))show(location.hash.slice(1));
 const descP={};
+for(const [key, descriptions] of Object.entries(%(descriptions)s)){
+ descP[key]=Promise.resolve(descriptions);
+}
 document.addEventListener('toggle',ev=>{const d=ev.target;if(!d.classList||!d.classList.contains('dd')||!d.open||d.dataset.done)return;
  const box=d.querySelector('.desc');box.textContent='Loading…';
  const co=d.dataset.k.split(':')[0];
@@ -740,71 +744,95 @@ document.addEventListener('toggle',ev=>{const d=ev.target;if(!d.classList||!d.cl
 # --------------------------------------------------------------------------- email
 
 
-def render_email(results, today, page_url, updated):
-    new_total = sum(j["new"] for c in results for j in c["jobs"])
-    date = dt.date.fromisoformat(today).strftime("%a, %b %d")
-    parts = ['<div style="font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#1d2129;max-width:760px">',
-             '<h2 style="margin:0 0 4px">PM openings, US: %s</h2>' % date,
-             '<p style="margin:0 0 16px;color:#6b7280"><b style="color:#1d2129">%d new</b> since the last check%s</p>'
-             % (new_total, ' · <a href="%s">open full page</a>' % e(page_url) if page_url else "")]
-    if all(c["error"] for c in results):
-        status = "Job refresh failed"
-    elif any(c["error"] for c in results):
-        status = "Jobs last updated (partial refresh)"
-    else:
-        status = "Jobs last updated"
-    parts.insert(2, '<p style="margin:0 0 6px;color:#475569">%s: <b>%s</b></p>'
-                 % (status, updated.strftime("%Y-%m-%d %H:%M:%S KST")))
-    # summary strip
-    cells = []
-    for c in results:
-        n_new = sum(j["new"] for j in c["jobs"])
-        val = "error" if c["error"] else "%d%s" % (len(c["jobs"]), " (+%d)" % n_new if n_new else "")
-        cells.append('<td style="padding:6px 10px;border-top:4px solid %s;background:#f6f7f9;font-size:13px">'
-                     '<b>%s</b><br><span style="color:#6b7280">%s</span></td>' % (c["color"], e(c["name"]), val))
-    parts.append('<table cellspacing="4" style="margin-bottom:18px"><tr>%s</tr></table>' % "".join(cells))
-    focus_all = [(c, j) for c in results for j in c["jobs"] if j.get("focus")]
-    focus_new = [(c, j) for c, j in focus_all if j["new"]]
-    flink = (page_url.rstrip("/") + "/#focus") if page_url else ""
-    parts.append('<div style="border:1px solid #ddd6fe;background:#f5f3ff;border-radius:8px;padding:10px 14px;margin-bottom:8px">'
-                 '<b style="color:#5b21b6">★ Maps &amp; Data roles</b> '
-                 '<span style="color:#6b7280">%d new · %d open%s</span>'
-                 % (len(focus_new), len(focus_all),
-                    ' · <a href="%s" style="color:#5b21b6">see all</a>' % e(flink) if flink else ""))
-    for c, j in focus_new:
-        parts.append('<div style="margin-top:6px"><span style="font-size:10px;font-weight:700;background:#f5b400;'
-                     'border-radius:3px;padding:1px 4px">NEW</span> <span style="font-size:11px;color:#5b21b6">★ %s</span> '
-                     '<a href="%s" style="color:#1d2129;font-weight:600">%s</a> '
-                     '<span style="color:%s;font-size:12px;font-weight:600">%s</span>'
-                     '<div style="color:#6b7280;font-size:12px">%s</div></div>'
-                     % (j["focus"], e(j["url"]), e(j["title"]), c["color"], e(c["name"]), e(j["location"][:120])))
-    parts.append('</div>')
-    for c in results:
-        new = [j for j in c["jobs"] if j["new"]]
-        if not new:
+# Higher weights put direct place-data matches ahead of adjacent product work.
+EMAIL_INTERESTS = [
+    (12, "Place data & discovery", r"pois?|points? of interest|place[s]? data|local (?:search|discovery|flagships)|business (?:listings|profiles)|merchant data|local businesses"),
+    (10, "Reviews & contributions", r"(?:customer|user|merchant|consumer) reviews|ratings (?:and|&) reviews|user.generated content|ugc"),
+    (9, "Maps & location", r"maps|geospatial|geocoding|geolocation|location intelligence|location data|street view|waze"),
+    (6, "Data quality & search", r"data quality|entity resolution|knowledge graphs?|search (?:quality|relevance|ranking)|recommendation systems?"),
+    (4, "Data products", r"data (?:products?|platforms?|infrastructure|governance|analytics)|analytics platform"),
+    (4, "Strategy & growth", r"monetization|pricing strategy|commercialization|marketplace strategy|business strategy|growth strategy"),
+]
+
+
+def email_matches(job, description):
+    heading = job["title"] + " " + (job.get("team") or "")
+    score, tags = 0, []
+    for weight, label, pattern in EMAIL_INTERESTS:
+        regex = r"\b(?:" + pattern + r")\b"
+        if re.search(regex, heading, re.I):
+            score += weight * 2
+        elif re.search(regex, description, re.I):
+            score += weight
+        else:
             continue
-        link = (page_url.rstrip("/") + "/#" + c["key"]) if page_url else c["link"]
-        parts.append('<h3 style="margin:18px 0 6px;padding-left:9px;border-left:5px solid %s">%s '
-                     '<span style="font-weight:400;color:#6b7280;font-size:14px">%d new · '
-                     '<a href="%s" style="color:#6b7280">all %d</a></span></h3>'
-                     % (c["color"], e(c["name"]), len(new), e(link), len(c["jobs"])))
-        rows = "".join(
-            '<tr><td style="padding:6px 8px;border-bottom:1px solid #eee;background:#fff7e0">'
-            '<span style="font-size:10px;font-weight:700;background:#f5b400;border-radius:3px;padding:1px 4px">NEW</span> '
-            '<a href="%s" style="color:#1d2129;font-weight:600">%s</a>'
-            '<div style="color:#6b7280;font-size:12px">%s · %s%s</div></td></tr>'
-            % (e(j["url"]), e(j["title"]), e(j["type"]), e(j["location"][:120]),
-               (" · " + e(j["team"])) if j["team"] else "") for j in new)
-        parts.append('<table cellspacing="0" style="width:100%%;border-collapse:collapse">%s</table>' % rows)
-    if not new_total:
-        parts.append('<p style="color:#6b7280">No new openings today.</p>')
-    errs = [c["name"] for c in results if c["error"]]
-    if errs:
-        parts.append('<p style="color:#991b1b;font-size:13px">Could not fetch: %s. Their tabs on the page link to the '
-                     'careers search instead.</p>' % ", ".join(errs))
-    parts.append("</div>")
-    subject = "PM jobs %s: %d new" % (date, new_total)
-    return subject, "".join(parts)
+        tags.append(label)
+    # Generic strategy language is common in PM descriptions.
+    if re.search(r"\bstrategy\b", heading, re.I) and "Strategy & growth" not in tags:
+        score += 8
+        tags.append("Strategy & growth")
+    if job.get("focus") == "Data" and not tags:
+        score, tags = 3, ["Data & analytics"]
+    return score, tags
+
+
+def render_email(results, today, page_url, updated, *, saved_descriptions=None):
+    roles = []
+    for company in results:
+        if saved_descriptions is None:
+            path = DESC_DIR / (company["key"] + ".json")
+            descriptions = json.loads(path.read_text()) if path.exists() else {}
+        else:
+            descriptions = saved_descriptions[company["key"]]
+        for job in company["jobs"]:
+            if job["type"] not in ("Product", "Technical PM"):
+                continue
+            description = descriptions.get(company["key"] + ":" + job["id"], "")
+            score, tags = email_matches(job, description)
+            roles.append((score, tags, company["name"], job))
+    roles.sort(key=lambda row: (row[0], row[3]["posted"] or "", row[3]["first_seen"]), reverse=True)
+    new = [row for row in roles if row[3]["new"]]
+    matches = [row for row in roles if row[0] and not row[3]["new"]]
+    date = dt.date.fromisoformat(today).strftime("%a, %b %d")
+    subject = "US PM jobs · %s · %d newly found · %d new matches" % (
+        date, len(new), sum(bool(row[0]) for row in new))
+    errors = [e(c["name"]) for c in results if c["error"]]
+    failed = len(errors) == len(results)
+    status = "Job refresh failed" if failed else "Jobs last updated"
+    if errors:
+        subject = ("Refresh failed" if failed else "Partial refresh") + " · " + subject
+    parts = [
+        '<div style="max-width:660px;font:15px/1.5 Arial,sans-serif;color:#182942">',
+        '<h2 style="margin:0">US product management · %s</h2>' % date,
+        '<div style="color:#475569">%s: <b>%s</b></div>' %
+        (status, updated.strftime("%Y-%m-%d %H:%M:%S KST")),
+    ]
+    if errors:
+        parts.append('<p style="color:#991b1b">Unavailable: %s</p>' % ", ".join(errors))
+    if not failed:
+        parts.append('<p><b>%d newly found</b> · %d product roles tracked</p>' % (len(new), len(roles)))
+        if not new:
+            parts.append('<p>No new product manager roles found in this refresh.</p>')
+    for heading, rows in [
+        ("New matches for you", [row for row in new if row[0]]),
+        ("Other new PM roles", [row for row in new if not row[0]]),
+        ("Best matches from earlier checks", matches[:5]),
+    ]:
+        if not rows:
+            continue
+        parts.append('<h3 style="margin:18px 0 2px;color:#5038a3">%s</h3>' % heading)
+        for _, tags, company, job in rows:
+            posted = "Posted " + job["posted"] if job["posted"] else "Posting date unavailable"
+            parts.append('<div style="padding:10px 0;border-bottom:1px solid #dde3eb">'
+                         '<b>%s · <a style="color:#1456a0" href="%s">%s</a></b>'
+                         '<div style="font-size:13px;color:#475569">%s · %s · First seen %s</div>'
+                         '<div style="font-size:13px;color:#067464">%s</div></div>' %
+                         tuple(map(e, (company, job["url"], job["title"], job["location"] or "US",
+                                       posted, job["first_seen"], " · ".join(tags[:3])))))
+    parts.append('<p>All listings, including program management, are in the attached HTML.</p>')
+    if page_url:
+        parts.append('<a href="%s">Open the full tracker</a>' % e(page_url))
+    return subject, "".join(parts) + "</div>"
 
 
 def send_email(results, today, updated):
