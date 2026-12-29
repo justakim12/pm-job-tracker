@@ -1,5 +1,5 @@
 {
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "companies": [
   {
    "key": "google",
@@ -8,50 +8,182 @@
    "link": "https://www.google.com/about/careers/applications/jobs/results?q=%22product%20manager%22&location=United%20States",
    "jobs": [
     {
-     "id": "107221270075974342",
-     "title": "Technical Program Manager III, Hardware NPI, Cloud AI Systems",
-     "location": "Sunnyvale, CA, USA",
-     "url": "https://www.google.com/about/careers/applications/jobs/results/107221270075974342-technical-program-manager-iii-hardware-npi-cloud-ai-systems",
-     "posted": "2026-12-28",
-     "team": "Google",
-     "type": "Technical Program",
-     "first_seen": "2026-12-29",
-     "new": true,
-     "focus": ""
-    },
-    {
-     "id": "126197191503946438",
-     "title": "Technical Program Manager II, Charging, Pixel",
+     "id": "92671157827707590",
+     "title": "Group Product Manager, User Growth, Google Maps",
      "location": "Mountain View, CA, USA",
-     "url": "https://www.google.com/about/careers/applications/jobs/results/126197191503946438-technical-program-manager-ii-charging-pixel",
-     "posted": "2026-12-28",
+     "url": "https://www.google.com/about/careers/applications/jobs/results/92671157827707590-group-product-manager-user-growth-google-maps",
+     "posted": "2026-12-29",
      "team": "Google",
-     "type": "Technical Program",
-     "first_seen": "2026-12-29",
+     "type": "Product",
+     "first_seen": "2026-12-30",
+     "new": true,
+     "focus": "Maps"
+    },
+    {
+     "id": "125141935219188422",
+     "title": "Lead Group Product Manager, Search Logs Data Platform",
+     "location": "Mountain View, CA, USA | New York, NY, USA | Seattle, WA, USA",
+     "url": "https://www.google.com/about/careers/applications/jobs/results/125141935219188422-lead-group-product-manager-search-logs-data-platform",
+     "posted": "2026-12-29",
+     "team": "Google",
+     "type": "Product",
+     "first_seen": "2026-12-30",
+     "new": true,
+     "focus": "Data"
+    },
+    {
+     "id": "135886569004245702",
+     "title": "Product Manager I, Infrastructure, Google Cloud",
+     "location": "Sunnyvale, CA, USA",
+     "url": "https://www.google.com/about/careers/applications/jobs/results/135886569004245702-product-manager-i-infrastructure-google-cloud",
+     "posted": "2026-12-29",
+     "team": "Google",
+     "type": "Product",
+     "first_seen": "2026-12-30",
      "new": true,
      "focus": ""
     },
     {
-     "id": "104610101758698182",
-     "title": "Financial Program Manager, Commerce Media Sales Incentives",
-     "location": "Chicago, IL, USA | Mountain View, CA, USA",
-     "url": "https://www.google.com/about/careers/applications/jobs/results/104610101758698182-financial-program-manager-commerce-media-sales-incentives",
-     "posted": "2026-12-28",
+     "id": "122929717824103110",
+     "title": "Product Manager II, YouTube Ads Responsibility",
+     "location": "San Bruno, CA, USA | Mountain View, CA, USA | New York, NY, USA",
+     "url": "https://www.google.com/about/careers/applications/jobs/results/122929717824103110-product-manager-ii-youtube-ads-responsibility",
+     "posted": "2026-12-29",
+     "team": "YouTube",
+     "type": "Product",
+     "first_seen": "2026-12-30",
+     "new": true,
+     "focus": ""
+    },
+    {
+     "id": "125744467591209670",
+     "title": "Group Product Manager, Google Enterprise Network Software",
+     "location": "Austin, TX, USA | San Jose, CA, USA",
+     "url": "https://www.google.com/about/careers/applications/jobs/results/125744467591209670-group-product-manager-google-enterprise-network-software",
+     "posted": "2026-12-29",
+     "team": "Google",
+     "type": "Product",
+     "first_seen": "2026-12-30",
+     "new": true,
+     "focus": ""
+    },
+    {
+     "id": "78698564061930182",
+     "title": "Group Product Manager, Commerce, Shopping Core Quality Lead",
+     "location": "Mountain View, CA, USA | New York, NY, USA | Z\u00fcrich, Switzerland | Pittsburgh, PA, USA",
+     "url": "https://www.google.com/about/careers/applications/jobs/results/78698564061930182-group-product-manager-commerce-shopping-core-quality-lead",
+     "posted": "2026-12-29",
+     "team": "Google",
+     "type": "Product",
+     "first_seen": "2026-12-30",
+     "new": true,
+     "focus": ""
+    },
+    {
+     "id": "115972214401966790",
+     "title": "Lead Group Product Manager, Ads and Commerce, Payments Risk",
+     "location": "Mountain View, CA, USA",
+     "url": "https://www.google.com/about/careers/applications/jobs/results/115972214401966790-lead-group-product-manager-ads-and-commerce-payments-risk",
+     "posted": "2026-12-29",
+     "team": "Google",
+     "type": "Product",
+     "first_seen": "2026-12-30",
+     "new": true,
+     "focus": ""
+    },
+    {
+     "id": "101678357082448582",
+     "title": "Program Manager, Deployment Orchestration",
+     "location": "Atlanta, GA, USA | Council Bluffs, IA, USA | Clarksville, TN, USA | The Dalles, OR, USA | Leesburg, VA, USA | Lenoir, NC, USA | Moncks Corner, SC, USA | Bridgeport, AL, USA",
+     "url": "https://www.google.com/about/careers/applications/jobs/results/101678357082448582-program-manager-deployment-orchestration",
+     "posted": "2026-12-29",
      "team": "Google",
      "type": "Program",
-     "first_seen": "2026-12-29",
+     "first_seen": "2026-12-30",
      "new": true,
      "focus": ""
     },
     {
-     "id": "82971712924066502",
-     "title": "Business Program Manager, Regional Technical Enablement, Google Cloud",
-     "location": "Austin, TX, USA | Atlanta, GA, USA | Boulder, CO, USA | Chicago, IL, USA",
-     "url": "https://www.google.com/about/careers/applications/jobs/results/82971712924066502-business-program-manager-regional-technical-enablement-google-cloud",
-     "posted": "2026-12-28",
+     "id": "85423383335838406",
+     "title": "Technical Program Manager II, Machine Learning, Google Cloud",
+     "location": "Atlanta, GA, USA",
+     "url": "https://www.google.com/about/careers/applications/jobs/results/85423383335838406-technical-program-manager-ii-machine-learning-google-cloud",
+     "posted": "2026-12-29",
      "team": "Google",
      "type": "Technical Program",
-     "first_seen": "2026-12-29",
+     "first_seen": "2026-12-30",
+     "new": true,
+     "focus": ""
+    },
+    {
+     "id": "81794788805747398",
+     "title": "Technical Program Manager II, Data Center, Google Cloud",
+     "location": "Atlanta, GA, USA | Kansas City, MO, USA",
+     "url": "https://www.google.com/about/careers/applications/jobs/results/81794788805747398-technical-program-manager-ii-data-center-google-cloud",
+     "posted": "2026-12-29",
+     "team": "Google",
+     "type": "Technical Program",
+     "first_seen": "2026-12-30",
+     "new": true,
+     "focus": ""
+    },
+    {
+     "id": "111059390290633414",
+     "title": "Program Manager III, Network Demand Planning, AI and Infrastructure",
+     "location": "Sunnyvale, CA, USA",
+     "url": "https://www.google.com/about/careers/applications/jobs/results/111059390290633414-program-manager-iii-network-demand-planning-ai-and-infrastructure",
+     "posted": "2026-12-29",
+     "team": "Google",
+     "type": "Program",
+     "first_seen": "2026-12-30",
+     "new": true,
+     "focus": ""
+    },
+    {
+     "id": "128238159963005638",
+     "title": "Technical Program Manager III, Enterprise Infrastructure Delivery, AI and Infrastructure",
+     "location": "Atlanta, GA, USA | Austin, TX, USA | Lenoir, NC, USA | New York, NY, USA | Sunnyvale, CA, USA",
+     "url": "https://www.google.com/about/careers/applications/jobs/results/128238159963005638-technical-program-manager-iii-enterprise-infrastructure-delivery-ai-and-infrastructure",
+     "posted": "2026-12-29",
+     "team": "Google",
+     "type": "Technical Program",
+     "first_seen": "2026-12-30",
+     "new": true,
+     "focus": ""
+    },
+    {
+     "id": "138973791496610502",
+     "title": "Technical Program Manager, BESS Engineering",
+     "location": "New York, USA",
+     "url": "https://www.google.com/about/careers/applications/jobs/results/138973791496610502-technical-program-manager-bess-engineering",
+     "posted": "2026-12-29",
+     "team": "Google",
+     "type": "Technical Program",
+     "first_seen": "2026-12-30",
+     "new": true,
+     "focus": ""
+    },
+    {
+     "id": "96576623129567942",
+     "title": "Technical Program Manager, Solar Integration",
+     "location": "New Jersey, USA",
+     "url": "https://www.google.com/about/careers/applications/jobs/results/96576623129567942-technical-program-manager-solar-integration",
+     "posted": "2026-12-29",
+     "team": "Google",
+     "type": "Technical Program",
+     "first_seen": "2026-12-30",
+     "new": true,
+     "focus": ""
+    },
+    {
+     "id": "89518789271397062",
+     "title": "Compliance Operations Program Manager, Risk, Compliance and Integrity",
+     "location": "Austin, TX, USA | Atlanta, GA, USA | Chicago, IL, USA | Los Angeles, CA, USA | Washington D.C., DC, USA",
+     "url": "https://www.google.com/about/careers/applications/jobs/results/89518789271397062-compliance-operations-program-manager-risk-compliance-and-integrity",
+     "posted": "2026-12-29",
+     "team": "Google",
+     "type": "Program",
+     "first_seen": "2026-12-30",
      "new": true,
      "focus": ""
     },
@@ -126,6 +258,54 @@
      "first_seen": "2026-12-14",
      "new": false,
      "focus": "Data"
+    },
+    {
+     "id": "107221270075974342",
+     "title": "Technical Program Manager III, Hardware NPI, Cloud AI Systems",
+     "location": "Sunnyvale, CA, USA",
+     "url": "https://www.google.com/about/careers/applications/jobs/results/107221270075974342-technical-program-manager-iii-hardware-npi-cloud-ai-systems",
+     "posted": "2026-12-28",
+     "team": "Google",
+     "type": "Technical Program",
+     "first_seen": "2026-12-29",
+     "new": false,
+     "focus": ""
+    },
+    {
+     "id": "126197191503946438",
+     "title": "Technical Program Manager II, Charging, Pixel",
+     "location": "Mountain View, CA, USA",
+     "url": "https://www.google.com/about/careers/applications/jobs/results/126197191503946438-technical-program-manager-ii-charging-pixel",
+     "posted": "2026-12-28",
+     "team": "Google",
+     "type": "Technical Program",
+     "first_seen": "2026-12-29",
+     "new": false,
+     "focus": ""
+    },
+    {
+     "id": "104610101758698182",
+     "title": "Financial Program Manager, Commerce Media Sales Incentives",
+     "location": "Chicago, IL, USA | Mountain View, CA, USA",
+     "url": "https://www.google.com/about/careers/applications/jobs/results/104610101758698182-financial-program-manager-commerce-media-sales-incentives",
+     "posted": "2026-12-28",
+     "team": "Google",
+     "type": "Program",
+     "first_seen": "2026-12-29",
+     "new": false,
+     "focus": ""
+    },
+    {
+     "id": "82971712924066502",
+     "title": "Business Program Manager, Regional Technical Enablement, Google Cloud",
+     "location": "Austin, TX, USA | Atlanta, GA, USA | Boulder, CO, USA | Chicago, IL, USA",
+     "url": "https://www.google.com/about/careers/applications/jobs/results/82971712924066502-business-program-manager-regional-technical-enablement-google-cloud",
+     "posted": "2026-12-28",
+     "team": "Google",
+     "type": "Technical Program",
+     "first_seen": "2026-12-29",
+     "new": false,
+     "focus": ""
     },
     {
      "id": "85545824263512774",
@@ -1664,10 +1844,10 @@
      "focus": ""
     },
     {
-     "id": "142769155311837894",
-     "title": "Senior Product Manager, Discover Recommendations",
-     "location": "Mountain View, CA, USA",
-     "url": "https://www.google.com/about/careers/applications/jobs/results/142769155311837894-senior-product-manager-discover-recommendations",
+     "id": "117169226082329286",
+     "title": "Senior Product Manager, Android and Ecosystem Trust",
+     "location": "Mountain View, CA, USA | San Francisco, CA, USA",
+     "url": "https://www.google.com/about/careers/applications/jobs/results/117169226082329286-senior-product-manager-android-and-ecosystem-trust",
      "posted": "2026-12-07",
      "team": "Google",
      "type": "Product",
@@ -1676,10 +1856,10 @@
      "focus": ""
     },
     {
-     "id": "117169226082329286",
-     "title": "Senior Product Manager, Android and Ecosystem Trust",
-     "location": "Mountain View, CA, USA | San Francisco, CA, USA",
-     "url": "https://www.google.com/about/careers/applications/jobs/results/117169226082329286-senior-product-manager-android-and-ecosystem-trust",
+     "id": "142769155311837894",
+     "title": "Senior Product Manager, Discover Recommendations",
+     "location": "Mountain View, CA, USA",
+     "url": "https://www.google.com/about/careers/applications/jobs/results/142769155311837894-senior-product-manager-discover-recommendations",
      "posted": "2026-12-07",
      "team": "Google",
      "type": "Product",
@@ -2156,10 +2336,10 @@
      "focus": ""
     },
     {
-     "id": "87401194300809926",
-     "title": "Program Manager II, Supply Chain, Google Cloud",
-     "location": "Sunnyvale, CA, USA",
-     "url": "https://www.google.com/about/careers/applications/jobs/results/87401194300809926-program-manager-ii-supply-chain-google-cloud",
+     "id": "104951324025463494",
+     "title": "Program Manager III, Transportation and Brokerage Category Management, Cloud Supply Chain",
+     "location": "Atlanta, GA, USA",
+     "url": "https://www.google.com/about/careers/applications/jobs/results/104951324025463494-program-manager-iii-transportation-and-brokerage-category-management-cloud-supply-chain",
      "posted": "2026-12-03",
      "team": "Google",
      "type": "Program",
@@ -2168,10 +2348,10 @@
      "focus": ""
     },
     {
-     "id": "104951324025463494",
-     "title": "Program Manager III, Transportation and Brokerage Category Management, Cloud Supply Chain",
-     "location": "Atlanta, GA, USA",
-     "url": "https://www.google.com/about/careers/applications/jobs/results/104951324025463494-program-manager-iii-transportation-and-brokerage-category-management-cloud-supply-chain",
+     "id": "87401194300809926",
+     "title": "Program Manager II, Supply Chain, Google Cloud",
+     "location": "Sunnyvale, CA, USA",
+     "url": "https://www.google.com/about/careers/applications/jobs/results/87401194300809926-program-manager-ii-supply-chain-google-cloud",
      "posted": "2026-12-03",
      "team": "Google",
      "type": "Program",
@@ -4130,14 +4310,14 @@
    "link": "https://www.disneycareers.com/en/search-jobs/product%20manager/United%20States/391/1/2/6252001/39x76/-98x5/50/2",
    "jobs": [
     {
-     "id": "105181364832",
-     "title": "Sr Product Manager",
-     "location": "Lake Buena Vista, Florida",
-     "url": "https://www.disneycareers.com/en/job/lake-buena-vista/sr-product-manager/391/105181364832",
-     "posted": "2026-12-28",
+     "id": "105212527184",
+     "title": "Product Manager (Project Hire)",
+     "location": "Celebration, Florida",
+     "url": "https://www.disneycareers.com/en/job/celebration/product-manager-project-hire/391/105212527184",
+     "posted": "2026-12-29",
      "team": "Disney Experiences",
      "type": "Product",
-     "first_seen": "2026-12-29",
+     "first_seen": "2026-12-30",
      "new": true,
      "focus": ""
     },
@@ -4152,6 +4332,18 @@
      "first_seen": "2026-12-14",
      "new": false,
      "focus": "Data"
+    },
+    {
+     "id": "105181364832",
+     "title": "Sr Product Manager",
+     "location": "Lake Buena Vista, Florida",
+     "url": "https://www.disneycareers.com/en/job/lake-buena-vista/sr-product-manager/391/105181364832",
+     "posted": "2026-12-28",
+     "team": "Disney Experiences",
+     "type": "Product",
+     "first_seen": "2026-12-29",
+     "new": false,
+     "focus": ""
     },
     {
      "id": "104691617632",
@@ -4186,18 +4378,6 @@
      "team": "The Walt Disney Company (Corporate)",
      "type": "Product",
      "first_seen": "2026-12-16",
-     "new": false,
-     "focus": ""
-    },
-    {
-     "id": "104416301152",
-     "title": "Program Manager - Emergency Preparedness",
-     "location": "Anaheim, California",
-     "url": "https://www.disneycareers.com/en/job/anaheim/program-manager-emergency-preparedness/391/104416301152",
-     "posted": "2026-12-10",
-     "team": "Disneyland Resort",
-     "type": "Program",
-     "first_seen": "2026-12-14",
      "new": false,
      "focus": ""
     },
@@ -4255,18 +4435,6 @@
      "location": "Seattle, Washington / New York, New York",
      "url": "https://www.disneycareers.com/en/job/seattle/director-product-software-engineering/391/103566312896",
      "posted": "2026-11-20",
-     "team": "Disney Entertainment and ESPN Product & Technology",
-     "type": "Product",
-     "first_seen": "2026-12-14",
-     "new": false,
-     "focus": ""
-    },
-    {
-     "id": "103522668624",
-     "title": "Director of Product Management",
-     "location": "San Francisco, California",
-     "url": "https://www.disneycareers.com/en/job/san-francisco/director-of-product-management/391/103522668624",
-     "posted": "2026-11-19",
      "team": "Disney Entertainment and ESPN Product & Technology",
      "type": "Product",
      "first_seen": "2026-12-14",
@@ -4678,18 +4846,6 @@
    "link": "https://apply.careers.microsoft.com/careers?query=product%20manager&location=United%20States",
    "jobs": [
     {
-     "id": "1970393557145088",
-     "title": "Product Manager II",
-     "location": "United States, Washington, Redmond",
-     "url": "https://apply.careers.microsoft.com/careers/job/1970393557145088",
-     "posted": "2026-12-28",
-     "team": "Product Management",
-     "type": "Product",
-     "first_seen": "2026-12-29",
-     "new": true,
-     "focus": ""
-    },
-    {
      "location": "United States, Washington, Redmond",
      "posted": "2026-12-17",
      "team": "Product Management",
@@ -4700,6 +4856,18 @@
      "first_seen": "2026-12-18",
      "new": false,
      "focus": "Data"
+    },
+    {
+     "id": "1970393557145088",
+     "title": "Product Manager II",
+     "location": "United States, Washington, Redmond",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393557145088",
+     "posted": "2026-12-28",
+     "team": "Product Management",
+     "type": "Product",
+     "first_seen": "2026-12-29",
+     "new": false,
+     "focus": ""
     },
     {
      "id": "1970393557075444",
@@ -4750,49 +4918,49 @@
      "focus": ""
     },
     {
-     "id": "1970393557142386",
-     "title": "Principal Product Manager - Efficiency (CoreAI)",
      "location": "United States, Washington, Redmond",
-     "url": "https://apply.careers.microsoft.com/careers/job/1970393557142386",
      "posted": "2026-12-23",
      "team": "Product Management",
+     "title": "Principal Product Manager - Efficiency (CoreAI)",
      "type": "Product",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393557142386",
+     "id": "1970393557142386",
      "first_seen": "2026-12-24",
      "new": false,
      "focus": ""
     },
     {
-     "id": "1970393557147351",
-     "title": "Senior Business Program Manager",
      "location": "United States, Washington, Redmond",
-     "url": "https://apply.careers.microsoft.com/careers/job/1970393557147351",
      "posted": "2026-12-23",
      "team": "Business Program Management",
-     "type": "Program",
-     "first_seen": "2026-12-24",
-     "new": false,
-     "focus": ""
-    },
-    {
-     "id": "1970393557146913",
      "title": "Senior Business Program Manager",
-     "location": "United States, Washington, Redmond",
+     "type": "Program",
      "url": "https://apply.careers.microsoft.com/careers/job/1970393557146913",
-     "posted": "2026-12-23",
-     "team": "Business Program Management",
-     "type": "Program",
+     "id": "1970393557146913",
      "first_seen": "2026-12-24",
      "new": false,
      "focus": ""
     },
     {
-     "id": "1970393557150457",
-     "title": "Business Program Manager, Microsoft AI HR Operations",
      "location": "United States, Washington, Redmond",
-     "url": "https://apply.careers.microsoft.com/careers/job/1970393557150457",
      "posted": "2026-12-23",
      "team": "Business Program Management",
+     "title": "Senior Business Program Manager",
      "type": "Program",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393557147351",
+     "id": "1970393557147351",
+     "first_seen": "2026-12-24",
+     "new": false,
+     "focus": ""
+    },
+    {
+     "location": "United States, Washington, Redmond",
+     "posted": "2026-12-23",
+     "team": "Business Program Management",
+     "title": "Business Program Manager, Microsoft AI HR Operations",
+     "type": "Program",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393557150457",
+     "id": "1970393557150457",
      "first_seen": "2026-12-24",
      "new": false,
      "focus": ""
@@ -5680,20 +5848,8 @@
      "team": "Amazon Kuiper Manufacturing Enterprises LLC",
      "type": "Technical PM",
      "first_seen": "2026-12-29",
-     "new": true,
+     "new": false,
      "focus": "Data"
-    },
-    {
-     "id": "10637979",
-     "title": "Senior Manager, Product Management, Technical, Conversational Ads",
-     "location": "Seattle, Washington, USA",
-     "url": "https://www.amazon.jobs/en/jobs/10637979/senior-manager-product-management-technical-conversational-ads",
-     "posted": "2026-12-28",
-     "team": "Amazon.com Services LLC",
-     "type": "Technical PM",
-     "first_seen": "2026-12-29",
-     "new": true,
-     "focus": ""
     },
     {
      "id": "10621598",
@@ -5814,6 +5970,18 @@
      "first_seen": "2026-12-14",
      "new": false,
      "focus": "Data"
+    },
+    {
+     "id": "10637979",
+     "title": "Senior Manager, Product Management, Technical, Conversational Ads",
+     "location": "Seattle, Washington, USA",
+     "url": "https://www.amazon.jobs/en/jobs/10637979/senior-manager-product-management-technical-conversational-ads",
+     "posted": "2026-12-28",
+     "team": "Amazon.com Services LLC",
+     "type": "Technical PM",
+     "first_seen": "2026-12-29",
+     "new": false,
+     "focus": ""
     },
     {
      "id": "10637355",
@@ -6104,18 +6272,6 @@
      "focus": ""
     },
     {
-     "id": "10631307",
-     "title": "Sr. Product Manager - Tech, Amazon Books, Amazon Books",
-     "location": "Seattle, Washington, USA",
-     "url": "https://www.amazon.jobs/en/jobs/10631307/sr-product-manager-tech-amazon-books-amazon-books",
-     "posted": "2026-12-16",
-     "team": "Amazon.com Services LLC",
-     "type": "Technical PM",
-     "first_seen": "2026-12-17",
-     "new": false,
-     "focus": ""
-    },
-    {
      "id": "10620394",
      "title": "Senior Product Manager, Salesforce, Global Operations Learning & Development (GOLD)",
      "location": "Arlington, Virginia, USA",
@@ -6164,34 +6320,10 @@
      "focus": ""
     },
     {
-     "id": "10629454",
-     "title": "Sr. Manager, Technical Product Management, Customer Success Intelligence Team, AWS Specialist and Partner Organization",
-     "location": "Seattle, Washington, USA",
-     "url": "https://www.amazon.jobs/en/jobs/10629454/sr-manager-technical-product-management-customer-success-intelligence-team-aws-specialist-and-partner-organization",
-     "posted": "2026-12-15",
-     "team": "Amazon Web Services, Inc.",
-     "type": "Technical PM",
-     "first_seen": "2026-12-16",
-     "new": false,
-     "focus": ""
-    },
-    {
      "id": "10630252",
      "title": "Principal Product Manager Tech, Fulfilled by Amazon",
      "location": "Bellevue, Washington, USA",
      "url": "https://www.amazon.jobs/en/jobs/10630252/principal-product-manager-tech-fulfilled-by-amazon",
-     "posted": "2026-12-15",
-     "team": "Amazon.com Services LLC",
-     "type": "Technical PM",
-     "first_seen": "2026-12-16",
-     "new": false,
-     "focus": ""
-    },
-    {
-     "id": "10629705",
-     "title": "Sr. Product Manager - Tech, CloudTune",
-     "location": "Austin, Texas, USA",
-     "url": "https://www.amazon.jobs/en/jobs/10629705/sr-product-manager-tech-cloudtune",
      "posted": "2026-12-15",
      "team": "Amazon.com Services LLC",
      "type": "Technical PM",
@@ -7256,18 +7388,6 @@
      "focus": ""
     },
     {
-     "id": "10607233",
-     "title": "Senior Product Manager - Technical, Amazon Customer Service - Social",
-     "location": "Seattle, Washington, USA",
-     "url": "https://www.amazon.jobs/en/jobs/10607233/senior-product-manager-technical-amazon-customer-service-social",
-     "posted": "2026-11-17",
-     "team": "Amazon.com Services LLC",
-     "type": "Technical PM",
-     "first_seen": "2026-12-14",
-     "new": false,
-     "focus": ""
-    },
-    {
      "id": "10606837",
      "title": "Principal Product Manager - Tech, Prime Video Commerce & International Product",
      "location": "Seattle, Washington, USA",
@@ -8319,18 +8439,6 @@
      "posted": "2026-09-24",
      "team": "Amazon.com Services LLC",
      "type": "Technical PM",
-     "first_seen": "2026-12-14",
-     "new": false,
-     "focus": ""
-    },
-    {
-     "id": "10558659",
-     "title": "Senior Product Manager, RFID Solutions",
-     "location": "Seattle, Washington, USA",
-     "url": "https://www.amazon.jobs/en/jobs/10558659/senior-product-manager-rfid-solutions",
-     "posted": "2026-09-24",
-     "team": "Amazon Development Center U.S., Inc.",
-     "type": "Product",
      "first_seen": "2026-12-14",
      "new": false,
      "focus": ""
