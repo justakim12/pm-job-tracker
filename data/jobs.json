@@ -1,5 +1,5 @@
 {
- "date": "2027-01-01",
+ "date": "2027-01-02",
  "companies": [
   {
    "key": "google",
@@ -7,18 +7,6 @@
    "color": "#1a73e8",
    "link": "https://www.google.com/about/careers/applications/jobs/results?q=%22product%20manager%22&location=United%20States",
    "jobs": [
-    {
-     "id": "132042564684391110",
-     "title": "Program Manager III, Supply and Demand Planning, Infrastructure Supply Chain",
-     "location": "Sunnyvale, CA, USA",
-     "url": "https://www.google.com/about/careers/applications/jobs/results/132042564684391110-program-manager-iii-supply-and-demand-planning-infrastructure-supply-chain",
-     "posted": "2026-12-31",
-     "team": "Google",
-     "type": "Program",
-     "first_seen": "2027-01-01",
-     "new": true,
-     "focus": ""
-    },
     {
      "id": "92671157827707590",
      "title": "Group Product Manager, User Growth, Google Maps",
@@ -114,6 +102,18 @@
      "first_seen": "2026-12-14",
      "new": false,
      "focus": "Data"
+    },
+    {
+     "id": "132042564684391110",
+     "title": "Program Manager III, Supply and Demand Planning, Infrastructure Supply Chain",
+     "location": "Sunnyvale, CA, USA",
+     "url": "https://www.google.com/about/careers/applications/jobs/results/132042564684391110-program-manager-iii-supply-and-demand-planning-infrastructure-supply-chain",
+     "posted": "2026-12-31",
+     "team": "Google",
+     "type": "Program",
+     "first_seen": "2027-01-01",
+     "new": false,
+     "focus": ""
     },
     {
      "id": "103122909202916038",
@@ -4786,30 +4786,6 @@
      "focus": ""
     },
     {
-     "id": "1970393557147351",
-     "title": "Senior Business Program Manager",
-     "location": "United States, Washington, Redmond",
-     "url": "https://apply.careers.microsoft.com/careers/job/1970393557147351",
-     "posted": "2026-12-23",
-     "team": "Business Program Management",
-     "type": "Program",
-     "first_seen": "2026-12-24",
-     "new": false,
-     "focus": ""
-    },
-    {
-     "id": "1970393557146913",
-     "title": "Senior Business Program Manager",
-     "location": "United States, Washington, Redmond",
-     "url": "https://apply.careers.microsoft.com/careers/job/1970393557146913",
-     "posted": "2026-12-23",
-     "team": "Business Program Management",
-     "type": "Program",
-     "first_seen": "2026-12-24",
-     "new": false,
-     "focus": ""
-    },
-    {
      "location": "United States, Washington, Redmond",
      "posted": "2026-12-23",
      "team": "Technical Program Management",
@@ -4829,6 +4805,30 @@
      "type": "Product",
      "url": "https://apply.careers.microsoft.com/careers/job/1970393557142386",
      "id": "1970393557142386",
+     "first_seen": "2026-12-24",
+     "new": false,
+     "focus": ""
+    },
+    {
+     "location": "United States, Washington, Redmond",
+     "posted": "2026-12-23",
+     "team": "Business Program Management",
+     "title": "Senior Business Program Manager",
+     "type": "Program",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393557146913",
+     "id": "1970393557146913",
+     "first_seen": "2026-12-24",
+     "new": false,
+     "focus": ""
+    },
+    {
+     "location": "United States, Washington, Redmond",
+     "posted": "2026-12-23",
+     "team": "Business Program Management",
+     "title": "Senior Business Program Manager",
+     "type": "Program",
+     "url": "https://apply.careers.microsoft.com/careers/job/1970393557147351",
+     "id": "1970393557147351",
      "first_seen": "2026-12-24",
      "new": false,
      "focus": ""
@@ -5732,18 +5732,6 @@
    "link": "https://www.amazon.jobs/en/search?base_query=product+manager&country=USA",
    "jobs": [
     {
-     "id": "10639810",
-     "title": "Sr. Product Manager - Tech, AWS Compliance & Security Assurance",
-     "location": "Seattle, Washington, USA",
-     "url": "https://www.amazon.jobs/en/jobs/10639810/sr-product-manager-tech-aws-compliance-security-assurance",
-     "posted": "2026-12-31",
-     "team": "Amazon Web Services, Inc.",
-     "type": "Technical PM",
-     "first_seen": "2027-01-01",
-     "new": true,
-     "focus": ""
-    },
-    {
      "id": "10637932",
      "title": "Sr Technical Product Manager - LER Data Production, Law Enforcement Response",
      "location": "Arlington, Virginia, USA",
@@ -5874,6 +5862,18 @@
      "first_seen": "2026-12-14",
      "new": false,
      "focus": "Data"
+    },
+    {
+     "id": "10639810",
+     "title": "Sr. Product Manager - Tech, AWS Compliance & Security Assurance",
+     "location": "Seattle, Washington, USA",
+     "url": "https://www.amazon.jobs/en/jobs/10639810/sr-product-manager-tech-aws-compliance-security-assurance",
+     "posted": "2026-12-31",
+     "team": "Amazon Web Services, Inc.",
+     "type": "Technical PM",
+     "first_seen": "2027-01-01",
+     "new": false,
+     "focus": ""
     },
     {
      "id": "10634486",
@@ -10340,7 +10340,7 @@
     {
      "id": "200696091",
      "title": "Senior LiveOn Engineering Program Manager - Product Experience",
-     "location": "Cupertino",
+     "location": "Austin",
      "url": "https://jobs.apple.com/en-us/details/200696091/senior-liveon-engineering-program-manager-product-experience",
      "posted": "2026-11-20",
      "team": "Hardware",
